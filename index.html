@@ -174,10 +174,11 @@
         border: 1px solid rgba(197,154,84,.55);
       }
       #outcomes .oc-grid {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
       }
-      @media (max-width: 1023px) { #outcomes .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 639px) { #outcomes .oc-grid { grid-template-columns: 1fr; } }
+      #outcomes .oc-grid > .oc-card { flex: 0 0 calc((100% - 44px) / 3); }
+      @media (max-width: 1023px) { #outcomes .oc-grid > .oc-card { flex-basis: calc((100% - 22px) / 2); } }
+      @media (max-width: 639px) { #outcomes .oc-grid > .oc-card { flex-basis: 100%; } }
       #outcomes .oc-card {
         position: relative; display: flex; flex-direction: column; text-align: left; cursor: pointer;
         padding: 26px 26px 20px; border-radius: 4px; outline: none; -webkit-tap-highlight-color: transparent;
@@ -243,7 +244,8 @@
         border: 1px dashed #C59A54; background: rgba(255,247,251,.7); font-size: .9rem; color: #7A4E52; letter-spacing: .06em;
       }
       .sm-thumbs { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 6px; }
-      .sm-thumbs img { height: 140px; width: auto; max-width: 100%; object-fit: cover; border: 1px solid #C59A54; box-shadow: 0 6px 16px rgba(90,45,60,.2); }
+      .sm-thumbs img { height: 140px; width: auto; min-width: 110px; max-width: 100%; object-fit: cover; object-position: top center; border: 1px solid #C59A54; box-shadow: 0 6px 16px rgba(90,45,60,.2); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+      .sm-thumbs img:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 24px rgba(90,45,60,.32); }
       .sm-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(197,154,84,.4); }
       .sm-btn {
         cursor: pointer; padding: 9px 20px; font-family: Georgia, "Times New Roman", serif; font-size: .78rem; letter-spacing: .18em;
@@ -312,6 +314,7 @@
         <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
           <ul class="list-reset lg:flex justify-end flex-1 items-center">
             <li class="mr-3">
+              <a class="inline-block py-2 px-4 text-black font-bold no-underline" href="#profile">個人檔案</a>
               <a class="inline-block py-2 px-4 text-black font-bold no-underline" href="#station">檔案站</a>
             </li>
             <li class="mr-3">
@@ -345,7 +348,7 @@
             桃姬九日 × 奈奈：<span class="nw">原創 OC 檔案站</span>
           </h1>
           <p class="hero-lead leading-normal text-2xl mb-8">
-            兩個被判定「不會愛」的人互相救贖。外殼 Fork 自開源模板，內核是重寫的十屏可互動遊戲 UI。
+            兩個被判定「不會愛」的人互相救贖。外殼 Fork 自開源模板，內核是重寫的五屏可互動遊戲 UI，個人檔案獨立成區。
           </p>
           <a href="#station" class="cta mx-auto lg:mx-0 my-6 py-4 px-8">
             進入檔案站 ↓
@@ -360,6 +363,138 @@
 
     <!--（原模板波浪分隔已移除：首屏與 STATION 段現在同為素材 01 淺粉圓點，波浪的純色帶反而切斷底紋）-->
 
+    <!--个人档案：从游戏 UI 舞台移出的自我介绍与四个兴趣，独立成区；功能与舞台内一致（雕花框、图集、点图灯箱放大、PREV/NEXT）-->
+    <section id="profile" class="pf-zone">
+      <div class="container max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center"><span class="pf-eyebrow">PERSONAL ARCHIVE · NO.30</span></div>
+        <h2 class="pf-title">ABOUT &amp; INTERESTS</h2>
+        <div class="pf-rule"></div>
+        <div class="pf-tabs" id="pfTabs">
+          <button class="pf-tab active" type="button" data-pf="0"><b>ABOUT</b></button>
+          <button class="pf-tab" type="button" data-pf="1"><b>BJD</b></button>
+          <button class="pf-tab" type="button" data-pf="2"><b>ANIME</b></button>
+          <button class="pf-tab" type="button" data-pf="3"><b>OC</b></button>
+          <button class="pf-tab" type="button" data-pf="4"><b>CXM</b></button>
+        </div>
+        <div class="pf-stage">
+        <div class="pf-panel about active" data-pf-panel="0">
+    <div class="frame char-card about-card"><div class="frame-in">
+      <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
+      <div class="about-head">
+        <div class="about-portrait">
+          <img src="assets/about/self_01.jpg" alt="自畫像" data-lb="自畫像 · 楊舒喻" data-lb-group="pf-portrait">
+        </div>
+        <div class="about-info">
+          <div class="eyebrow">ABOUT THE AUTHOR · NO.30</div>
+          <div class="sec-title">ABOUT</div>
+          <div class="about-fields">
+            <div><div class="field-label">NAME</div><div class="fv">楊舒喻（序號 30）</div></div>
+            <div><div class="field-label">CN</div><div class="fv">桃姬九日</div></div>
+            <div><div class="field-label">SCHOOL</div><div class="fv">雲南大學 · 民族學與社會學學院</div></div>
+            <div><div class="field-label">MAJOR</div><div class="fv">民族學專業 · 本科一年級</div></div>
+            <div><div class="field-label">COURSE</div><div class="fv">AI 與社會科學（結課作品）</div></div>
+            <div><div class="field-label">INTEREST</div><div class="fv">二次元與原創 OC 創作 / BJD 娃娘 / 洛麗塔 / 手繪 / 看番剪片</div></div>
+            <div><div class="field-label">IDENTIFY</div><div class="fv">二次元</div></div>
+          </div>
+          <div class="about-bio">我是楊舒喻，CN 桃姬九日，一個二次元。用民族學的田野視角觀察同人圈的創作與自我表達，把課上學的 AI 工具鏈當作第二支筆，從零搭起自己的 OC 世界觀檔案站。養 BJD 從十二分玩到四分、二三次元都碰，也愛棉花坨子與努努；看番不拘題材，截圖剪片寫評論；養 OC，並和從小到大最好的朋友陳小萌約 OC 一起。寫作與手繪是老本行，這次想試試能不能用程式把它們裝進一個會動的介面。</div>
+        </div>
+      </div>
+      </div></div>
+        </div>
+        <div class="pf-panel" data-pf-panel="1">
+    <div class="interest-wrap">
+      <div class="interest-hd">
+        <div class="eyebrow">INTEREST 01 · BJD</div>
+        <div class="sec-title">BJD</div>
+        <div class="interest-desc">從 12 分玩到四分的全尺寸、二三次元風格都玩的娃娘，也非常熱愛棉花坨子和各種努努。</div>
+      </div>
+      <div class="about-scroll interest-scroll">
+        <div class="about-gallery">
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 01"><img src="assets/about/bjd_01.jpg" alt="BJD 01" loading="lazy"><span class="gi-cap">BJD 01</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 02"><img src="assets/about/bjd_02.jpg" alt="BJD 02" loading="lazy"><span class="gi-cap">BJD 02</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 03"><img src="assets/about/bjd_03.jpg" alt="BJD 03" loading="lazy"><span class="gi-cap">BJD 03</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 04"><img src="assets/about/bjd_04.jpg" alt="BJD 04" loading="lazy"><span class="gi-cap">BJD 04</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 05"><img src="assets/about/bjd_05.jpg" alt="BJD 05" loading="lazy"><span class="gi-cap">BJD 05</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 06"><img src="assets/about/bjd_06.jpg" alt="BJD 06" loading="lazy"><span class="gi-cap">BJD 06</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 07"><img src="assets/about/bjd_07.jpg" alt="BJD 07" loading="lazy"><span class="gi-cap">BJD 07</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 08"><img src="assets/about/bjd_08.jpg" alt="BJD 08" loading="lazy"><span class="gi-cap">BJD 08</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 09"><img src="assets/about/bjd_09.jpg" alt="BJD 09" loading="lazy"><span class="gi-cap">BJD 09</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 10"><img src="assets/about/bjd_10.jpg" alt="BJD 10" loading="lazy"><span class="gi-cap">BJD 10</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 11"><img src="assets/about/bjd_11.jpg" alt="BJD 11" loading="lazy"><span class="gi-cap">BJD 11</span></div>
+          <div class="about-gal-item" data-lb-group="pf-1" data-lb="BJD 12"><img src="assets/about/bjd_12.jpg" alt="BJD 12" loading="lazy"><span class="gi-cap">BJD 12</span></div>
+        </div>
+      </div>
+    </div>
+        </div>
+        <div class="pf-panel" data-pf-panel="2">
+    <div class="interest-wrap">
+      <div class="interest-hd">
+        <div class="eyebrow">INTEREST 02 · ANIME</div>
+        <div class="sec-title">ANIME</div>
+        <div class="interest-desc">所有題材都會看，還會截圖、剪影片、寫一些評論。</div>
+      </div>
+      <div class="about-scroll interest-scroll">
+        <div class="about-gallery">
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 01"><img src="assets/about/anime_01.jpg" alt="ANIME 01" loading="lazy"><span class="gi-cap">ANIME 01</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 02"><img src="assets/about/anime_02.jpg" alt="ANIME 02" loading="lazy"><span class="gi-cap">ANIME 02</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 03"><img src="assets/about/anime_03.jpg" alt="ANIME 03" loading="lazy"><span class="gi-cap">ANIME 03</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 04"><img src="assets/about/anime_04.jpg" alt="ANIME 04" loading="lazy"><span class="gi-cap">ANIME 04</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 05"><img src="assets/about/anime_05.jpg" alt="ANIME 05" loading="lazy"><span class="gi-cap">ANIME 05</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 06"><img src="assets/about/anime_06.jpg" alt="ANIME 06" loading="lazy"><span class="gi-cap">ANIME 06</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 07"><img src="assets/about/anime_07.jpg" alt="ANIME 07" loading="lazy"><span class="gi-cap">ANIME 07</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 08"><img src="assets/about/anime_08.jpg" alt="ANIME 08" loading="lazy"><span class="gi-cap">ANIME 08</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 09"><img src="assets/about/anime_09.jpg" alt="ANIME 09" loading="lazy"><span class="gi-cap">ANIME 09</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 10"><img src="assets/about/anime_10.jpg" alt="ANIME 10" loading="lazy"><span class="gi-cap">ANIME 10</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 11"><img src="assets/about/anime_11.jpg" alt="ANIME 11" loading="lazy"><span class="gi-cap">ANIME 11</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 12"><img src="assets/about/anime_12.jpg" alt="ANIME 12" loading="lazy"><span class="gi-cap">ANIME 12</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 13"><img src="assets/about/anime_13.jpg" alt="ANIME 13" loading="lazy"><span class="gi-cap">ANIME 13</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 14"><img src="assets/about/anime_14.jpg" alt="ANIME 14" loading="lazy"><span class="gi-cap">ANIME 14</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-2" data-lb="ANIME 15"><img src="assets/about/anime_15.jpg" alt="ANIME 15" loading="lazy"><span class="gi-cap">ANIME 15</span></div>
+        </div>
+      </div>
+    </div>
+        </div>
+        <div class="pf-panel" data-pf-panel="3">
+    <div class="interest-wrap">
+      <div class="interest-hd">
+        <div class="eyebrow">INTEREST 03 · ORIGINAL CHARACTER</div>
+        <div class="sec-title">OC</div>
+        <div class="interest-desc">歐辰 OC。</div>
+      </div>
+      <div class="about-scroll interest-scroll">
+        <div class="about-gallery oc-gallery">
+          <div class="about-gal-item" data-lb-group="pf-3" data-lb="OC 01"><img src="assets/about/oc_01.jpg" alt="OC 01" loading="lazy"><span class="gi-cap">OC 01</span></div>
+          <div class="about-gal-item" data-lb-group="pf-3" data-lb="OC 02"><img src="assets/about/oc_02.jpg" alt="OC 02" loading="lazy"><span class="gi-cap">OC 02</span></div>
+        </div>
+      </div>
+    </div>
+        </div>
+        <div class="pf-panel" data-pf-panel="4">
+    <div class="interest-wrap">
+      <div class="interest-hd">
+        <div class="eyebrow">INTEREST 04 · BEST FRIEND</div>
+        <div class="sec-title">CXM</div>
+        <div class="interest-desc">從小到大最好的朋友，我們會約 OC 在一起。</div>
+      </div>
+      <div class="about-scroll interest-scroll">
+        <div class="about-gallery cxm-gallery">
+          <div class="about-gal-item" data-lb-group="pf-4" data-lb="CXM 01"><img src="assets/about/cxm_01.jpg" alt="CXM 01" loading="lazy"><span class="gi-cap">CXM 01</span></div>
+          <div class="about-gal-item" data-lb-group="pf-4" data-lb="CXM 02"><img src="assets/about/cxm_02.jpg" alt="CXM 02" loading="lazy"><span class="gi-cap">CXM 02</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-4" data-lb="CXM 03"><img src="assets/about/cxm_03.jpg" alt="CXM 03" loading="lazy"><span class="gi-cap">CXM 03</span></div>
+          <div class="about-gal-item wide" data-lb-group="pf-4" data-lb="CXM 04"><img src="assets/about/cxm_04.jpg" alt="CXM 04" loading="lazy"><span class="gi-cap">CXM 04</span></div>
+        </div>
+      </div>
+    </div>
+        </div>
+        </div>
+        <div class="pf-controls">
+          <button id="pfMusic" class="nav-music zone-music" type="button" aria-pressed="false" title="播放自我介紹音樂：なんでもないや（Akie秋绘）循環，翻到其他界面自動暫停"><span class="nm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm-label">介紹音樂</span></button>
+          <button class="pf-btn" id="pfPrev" type="button">◂ PREV</button>
+          <span class="pf-ind" id="pfInd">01 / 05</span>
+          <button class="pf-btn" id="pfNext" type="button">NEXT ▸</button>
+        </div>
+      </div>
+    </section>
     <!--檔案站：把原站舞台（COURSE 屏已在 build 時移除，留 10 屏）嫁進模板的 section 分段（沿用 bg-white border-b py-8 與 container 柵格）
          STATION 標題列與說明文字已移除，舞台直接滿屏 -->
     <section id="station" class="bg-white border-b py-8" style="padding-top:0;padding-bottom:0">
@@ -370,16 +505,10 @@
 <!-- 全屏背景：使用者提供的洛可可壁紙 + 蕾絲 + 角花 -->
 <div class="bg-layer" id="bgLayer">
   <img class="bg-shot on" data-bg="0" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="1" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="2" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="3" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="4" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="5" src="assets/bg_cover.jpg" alt="">
-  <img class="bg-shot" data-bg="6" src="assets/bg_jiuri.jpg" alt="">
-  <img class="bg-shot" data-bg="7" src="assets/bg_nana.jpg" alt="">
-  <img class="bg-shot" data-bg="8" src="assets/bg_gallery.jpg" alt="">
-  <img class="bg-shot" data-bg="9" src="assets/bg_stories.jpg" alt="">
-  <img class="bg-shot" data-bg="10" src="assets/bg_stories.jpg" alt="">
+  <img class="bg-shot" data-bg="1" src="assets/bg_jiuri.jpg" alt="">
+  <img class="bg-shot" data-bg="2" src="assets/bg_nana.jpg" alt="">
+  <img class="bg-shot" data-bg="3" src="assets/bg_gallery.jpg" alt="">
+  <img class="bg-shot" data-bg="4" src="assets/bg_stories.jpg" alt="">
   <div class="bg-veil"></div>
 </div>
 <div class="particles" id="particles"></div>
@@ -412,141 +541,17 @@
 </header>
 
 <nav class="sidenav" id="sidenav">
-  <div class="nav-dot active" data-go="0"><b>ABOUT</b></div>
-  <div class="nav-dot" data-go="1"><b>BJD</b></div>
-  <div class="nav-dot" data-go="2"><b>ANIME</b></div>
-  <div class="nav-dot" data-go="3"><b>OC</b></div>
-  <div class="nav-dot" data-go="4"><b>FRIEND</b></div>
-  <div class="nav-dot" data-go="5"><b>COVER</b></div>
-  <div class="nav-dot" data-go="6"><b>JIURI</b></div>
-  <div class="nav-dot" data-go="7"><b>NANA</b></div>
-  <div class="nav-dot" data-go="8"><b>GALLERY</b></div>
-  <div class="nav-dot" data-go="9"><b>STORIES</b></div>
+  <div class="nav-dot active" data-go="0"><b>COVER</b></div>
+  <div class="nav-dot" data-go="1"><b>JIURI</b></div>
+  <div class="nav-dot" data-go="2"><b>NANA</b></div>
+  <div class="nav-dot" data-go="3"><b>GALLERY</b></div>
+  <div class="nav-dot" data-go="4"><b>STORIES</b></div>
 </nav>
 
 <main class="stage" id="stage">
 
-  <!-- 0 · ABOUT：自我介紹（左自畫像 + 右身份資訊與自述） -->
-  <section class="screen active" data-screen="0" id="aboutScreen">
-    <div class="frame char-card about-card"><div class="frame-in">
-      <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
-      <div class="about-head">
-        <div class="about-portrait">
-          <img src="assets/about/self_01.jpg" alt="自畫像" data-lb="自畫像 · 楊舒喻">
-        </div>
-        <div class="about-info">
-          <div class="eyebrow">ABOUT THE AUTHOR · NO.30</div>
-          <div class="sec-title">ABOUT</div>
-          <div class="about-fields">
-            <div><div class="field-label">NAME</div><div class="fv">楊舒喻（序號 30）</div></div>
-            <div><div class="field-label">CN</div><div class="fv">桃姬九日</div></div>
-            <div><div class="field-label">SCHOOL</div><div class="fv">雲南大學 · 民族學與社會學學院</div></div>
-            <div><div class="field-label">MAJOR</div><div class="fv">民族學專業 · 本科一年級</div></div>
-            <div><div class="field-label">COURSE</div><div class="fv">AI 與社會科學（結課作品）</div></div>
-            <div><div class="field-label">INTEREST</div><div class="fv">二次元與原創 OC 創作 / BJD 娃娘 / 洛麗塔 / 手繪 / 看番剪片</div></div>
-            <div><div class="field-label">IDENTIFY</div><div class="fv">二次元</div></div>
-          </div>
-          <div class="about-bio">我是楊舒喻，CN 桃姬九日，一個二次元。用民族學的田野視角觀察同人圈的創作與自我表達，把課上學的 AI 工具鏈當作第二支筆，從零搭起自己的 OC 世界觀檔案站。養 BJD 從十二分玩到四分、二三次元都碰，也愛棉花坨子與努努；看番不拘題材，截圖剪片寫評論；養 OC，並和從小到大最好的朋友陳小萌約 OC 一起。寫作與手繪是老本行，這次想試試能不能用程式把它們裝進一個會動的介面。</div>
-        </div>
-      </div>
-      </div></div>
-  </section>
-
-  <!-- 1 · BJD：12 張 -->
-  <section class="screen" data-screen="1">
-    <div class="interest-wrap">
-      <div class="interest-hd">
-        <div class="eyebrow">INTEREST 01 · BJD</div>
-        <div class="sec-title">BJD</div>
-        <div class="interest-desc">從 12 分玩到四分的全尺寸、二三次元風格都玩的娃娘，也非常熱愛棉花坨子和各種努努。</div>
-      </div>
-      <div class="about-scroll interest-scroll">
-        <div class="about-gallery">
-          <div class="about-gal-item" data-lb="BJD 01"><img src="assets/about/bjd_01.jpg" alt="BJD 01" loading="lazy"><span class="gi-cap">BJD 01</span></div>
-          <div class="about-gal-item" data-lb="BJD 02"><img src="assets/about/bjd_02.jpg" alt="BJD 02" loading="lazy"><span class="gi-cap">BJD 02</span></div>
-          <div class="about-gal-item" data-lb="BJD 03"><img src="assets/about/bjd_03.jpg" alt="BJD 03" loading="lazy"><span class="gi-cap">BJD 03</span></div>
-          <div class="about-gal-item" data-lb="BJD 04"><img src="assets/about/bjd_04.jpg" alt="BJD 04" loading="lazy"><span class="gi-cap">BJD 04</span></div>
-          <div class="about-gal-item" data-lb="BJD 05"><img src="assets/about/bjd_05.jpg" alt="BJD 05" loading="lazy"><span class="gi-cap">BJD 05</span></div>
-          <div class="about-gal-item" data-lb="BJD 06"><img src="assets/about/bjd_06.jpg" alt="BJD 06" loading="lazy"><span class="gi-cap">BJD 06</span></div>
-          <div class="about-gal-item" data-lb="BJD 07"><img src="assets/about/bjd_07.jpg" alt="BJD 07" loading="lazy"><span class="gi-cap">BJD 07</span></div>
-          <div class="about-gal-item" data-lb="BJD 08"><img src="assets/about/bjd_08.jpg" alt="BJD 08" loading="lazy"><span class="gi-cap">BJD 08</span></div>
-          <div class="about-gal-item" data-lb="BJD 09"><img src="assets/about/bjd_09.jpg" alt="BJD 09" loading="lazy"><span class="gi-cap">BJD 09</span></div>
-          <div class="about-gal-item" data-lb="BJD 10"><img src="assets/about/bjd_10.jpg" alt="BJD 10" loading="lazy"><span class="gi-cap">BJD 10</span></div>
-          <div class="about-gal-item" data-lb="BJD 11"><img src="assets/about/bjd_11.jpg" alt="BJD 11" loading="lazy"><span class="gi-cap">BJD 11</span></div>
-          <div class="about-gal-item" data-lb="BJD 12"><img src="assets/about/bjd_12.jpg" alt="BJD 12" loading="lazy"><span class="gi-cap">BJD 12</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 · 看番評論：15 張 -->
-  <section class="screen" data-screen="2">
-    <div class="interest-wrap">
-      <div class="interest-hd">
-        <div class="eyebrow">INTEREST 02 · ANIME</div>
-        <div class="sec-title">ANIME</div>
-        <div class="interest-desc">所有題材都會看，還會截圖、剪影片、寫一些評論。</div>
-      </div>
-      <div class="about-scroll interest-scroll">
-        <div class="about-gallery">
-          <div class="about-gal-item wide" data-lb="ANIME 01"><img src="assets/about/anime_01.jpg" alt="ANIME 01" loading="lazy"><span class="gi-cap">ANIME 01</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 02"><img src="assets/about/anime_02.jpg" alt="ANIME 02" loading="lazy"><span class="gi-cap">ANIME 02</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 03"><img src="assets/about/anime_03.jpg" alt="ANIME 03" loading="lazy"><span class="gi-cap">ANIME 03</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 04"><img src="assets/about/anime_04.jpg" alt="ANIME 04" loading="lazy"><span class="gi-cap">ANIME 04</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 05"><img src="assets/about/anime_05.jpg" alt="ANIME 05" loading="lazy"><span class="gi-cap">ANIME 05</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 06"><img src="assets/about/anime_06.jpg" alt="ANIME 06" loading="lazy"><span class="gi-cap">ANIME 06</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 07"><img src="assets/about/anime_07.jpg" alt="ANIME 07" loading="lazy"><span class="gi-cap">ANIME 07</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 08"><img src="assets/about/anime_08.jpg" alt="ANIME 08" loading="lazy"><span class="gi-cap">ANIME 08</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 09"><img src="assets/about/anime_09.jpg" alt="ANIME 09" loading="lazy"><span class="gi-cap">ANIME 09</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 10"><img src="assets/about/anime_10.jpg" alt="ANIME 10" loading="lazy"><span class="gi-cap">ANIME 10</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 11"><img src="assets/about/anime_11.jpg" alt="ANIME 11" loading="lazy"><span class="gi-cap">ANIME 11</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 12"><img src="assets/about/anime_12.jpg" alt="ANIME 12" loading="lazy"><span class="gi-cap">ANIME 12</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 13"><img src="assets/about/anime_13.jpg" alt="ANIME 13" loading="lazy"><span class="gi-cap">ANIME 13</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 14"><img src="assets/about/anime_14.jpg" alt="ANIME 14" loading="lazy"><span class="gi-cap">ANIME 14</span></div>
-          <div class="about-gal-item wide" data-lb="ANIME 15"><img src="assets/about/anime_15.jpg" alt="ANIME 15" loading="lazy"><span class="gi-cap">ANIME 15</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · 養 OC：2 張 -->
-  <section class="screen" data-screen="3">
-    <div class="interest-wrap">
-      <div class="interest-hd">
-        <div class="eyebrow">INTEREST 03 · ORIGINAL CHARACTER</div>
-        <div class="sec-title">OC</div>
-        <div class="interest-desc">歐辰 OC。</div>
-      </div>
-      <div class="about-scroll interest-scroll">
-        <div class="about-gallery oc-gallery">
-          <div class="about-gal-item" data-lb="OC 01"><img src="assets/about/oc_01.jpg" alt="OC 01" loading="lazy"><span class="gi-cap">OC 01</span></div>
-          <div class="about-gal-item" data-lb="OC 02"><img src="assets/about/oc_02.jpg" alt="OC 02" loading="lazy"><span class="gi-cap">OC 02</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · 摯友 陳小萌 -->
-  <section class="screen" data-screen="4">
-    <div class="interest-wrap">
-      <div class="interest-hd">
-        <div class="eyebrow">INTEREST 04 · BEST FRIEND</div>
-        <div class="sec-title">CXM</div>
-        <div class="interest-desc">從小到大最好的朋友，我們會約 OC 在一起。</div>
-      </div>
-      <div class="about-scroll interest-scroll">
-        <div class="about-gallery cxm-gallery">
-          <div class="about-gal-item" data-lb="CXM 01"><img src="assets/about/cxm_01.jpg" alt="CXM 01" loading="lazy"><span class="gi-cap">CXM 01</span></div>
-          <div class="about-gal-item" data-lb="CXM 02"><img src="assets/about/cxm_02.jpg" alt="CXM 02" loading="lazy"><span class="gi-cap">CXM 02</span></div>
-          <div class="about-gal-item wide" data-lb="CXM 03"><img src="assets/about/cxm_03.jpg" alt="CXM 03" loading="lazy"><span class="gi-cap">CXM 03</span></div>
-          <div class="about-gal-item wide" data-lb="CXM 04"><img src="assets/about/cxm_04.jpg" alt="CXM 04" loading="lazy"><span class="gi-cap">CXM 04</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 5 · COVER：大相框內單幅帶背景原稿（截取稿子上半身），大幅度運鏡＋光暈＋流光＋視差 -->
-  <section class="screen" data-screen="5">
+  <section class="screen active" data-screen="0">
     <div class="cover-wrap">
       <div class="eyebrow">A TALE OF TWO WHO WERE JUDGED</div>
       <h1 class="cover-title">TAOJI JIURI<span class="x">×</span>NANA</h1>
@@ -568,7 +573,7 @@
   </section>
 
   <!-- 1 · JIURI PROFILE -->
-  <section class="screen" data-screen="6">
+  <section class="screen" data-screen="1">
     <div class="frame char-card"><div class="frame-in">
       <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
       <div class="eyebrow">CHARACTER ARCHIVE · 01</div>
@@ -603,7 +608,7 @@
   </section>
 
   <!-- 2 · NANA PROFILE -->
-  <section class="screen" data-screen="7">
+  <section class="screen" data-screen="2">
     <div class="frame crown char-card"><div class="frame-in">
       <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
       <div class="eyebrow">CHARACTER ARCHIVE · 02</div>
@@ -638,7 +643,7 @@
   </section>
 
   <!-- 3 · GALLERY · 合照故事線（6 幀） -->
-  <section class="screen" data-screen="8">
+  <section class="screen" data-screen="3">
     <div class="frame"><div class="frame-in">
       <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
       <div class="eyebrow">A STORY TOLD IN PHOTOGRAPHS</div>
@@ -668,7 +673,7 @@
   </section>
 
   <!-- 4 · STORIES · 分節可點擊 -->
-  <section class="screen" data-screen="9">
+  <section class="screen" data-screen="4">
     <div class="frame"><div class="frame-in">
       <i class="gem tl"></i><i class="gem tr"></i><i class="gem bl"></i><i class="gem br"></i>
       <div class="eyebrow">ARCHIVE OF TALES · CLICK A CHAPTER</div>
@@ -684,7 +689,7 @@
 <div class="controls">
   <button class="btn" id="prevBtn" type="button" disabled>◂ PREV</button>
   <button class="btn" id="nextBtn" type="button" data-action="next">NEXT ▸</button>
-  <span class="page-ind" id="pageInd">01 / 10</span>
+  <span class="page-ind" id="pageInd">01 / 05</span>
 </div>
 
 <footer class="footer">
@@ -738,16 +743,18 @@
       </div>
     </section>
 
-    <!--課程成果：模板第三段 bg-gray-100 py-8 的六卡柵格（卡片由下方腳本依舞台 COURSE 資料生成，整張卡可點開彈窗）-->
+    <!--課程成果：模板第三段 bg-gray-100 py-8 的五卡柵格（卡片由下方腳本依舞台 COURSE 資料生成，整張卡可點開彈窗）-->
     <section id="outcomes" class="bg-gray-100 py-8">
       <div class="container max-w-5xl mx-auto m-8">
-        <div class="text-center"><span class="oc-eyebrow">SIX OUTCOMES · 六項課程成果</span></div>
+        <div class="text-center"><span class="oc-eyebrow">FIVE OUTCOMES · 五項課程成果</span></div>
         <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">COURSE OUTCOMES</h2>
-        <div class="w-full mb-8">
-          <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
+        <div class="w-full mb-8 flex items-center justify-center gap-4">
+          <div class="h-1 gradient w-32 opacity-25 my-0 py-0 rounded-t"></div>
+          <button id="ocMusic" class="nav-music zone-music" type="button" aria-pressed="false" title="播放成果展示音樂：情緒回收站Pt2（Mercury Ghost）循環，翻到封面／個人介紹／遊戲UI自動暫停"><span class="nm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm-label">成果音樂</span></button>
+          <div class="h-1 gradient w-32 opacity-25 my-0 py-0 rounded-t"></div>
         </div>
         <div class="oc-grid" id="ocGrid"></div>
-        <p class="outcomes-note text-sm mt-6">點任一張卡或 VIEW ▸ 開完整說明（可 PREV / NEXT 翻六項）；十屏舞台在頁面最上方。</p>
+        <p class="outcomes-note text-sm mt-6">點任一張卡或 VIEW ▸ 開完整說明（可 PREV / NEXT 翻五項）；純遊戲 UI 舞台與個人檔案在頁面上方。</p>
       </div>
     </section>
 
@@ -763,7 +770,7 @@
         <h3 class="my-4 text-3xl leading-tight">
           原始模板：tailwindtoolbox/Landing-Page · MIT License
         </h3>
-        <p class="text-lg mb-6 px-4">外殼沿用模板的導航、section 分段與柵格；十屏遊戲 UI、配色、動效與音訊引擎為原創重寫。</p>
+        <p class="text-lg mb-6 px-4">外殼沿用模板的導航、section 分段與柵格；五屏遊戲 UI、獨立個人檔案、配色、動效與音訊引擎為原創重寫。</p>
         <a href="https://github.com/0013gzdx/taoji-jiuri-nana" target="_blank" rel="noopener" class="cta my-6 py-4 px-8">
           前往 GitHub 倉庫
         </a>
@@ -1281,7 +1288,7 @@
 
   /* ===== 音頻引擎：Cras numquam scire(0:17–2:33) / a fairy tale / Luna 皆為裁剪+首尾交叉淡化無縫循環檔，點右上角開關 ===== */
   var bgmBtn=document.getElementById('bgmBtn'), bgmPick=document.getElementById('bgmPick');
-  var SCREEN_TRACK=['intro','intro','intro','intro','intro','cras','cras','cras','fairy','luna'];        /* 屏序 → 曲目 */
+  var SCREEN_TRACK=['cras','cras','cras','fairy','luna'];          /* 5 屏純遊戲 UI → 曲目（個人檔案已移出舞台） */        /* 屏序 → 曲目 */
   var TRACK_NAME={intro:'なんでもないや（Akie秋绘）',cras:'Cras numquam scire（0:17–2:33）',fairy:'a fairy tale',luna:'Luna（月神）',ghost:'情緒回收站Pt2（Mercury Ghost）'};
   var BGM_VOL=.62;       /* 音樂基準音量（切屏不跳音量） */
   var BGM_DUCK=.30;      /* 點擊音效期間音樂暫時避讓的比例 */
@@ -1464,6 +1471,7 @@
       src.start(AC.currentTime+(delay||0));
     }catch(e){}
   }
+  window.__sfx=function(kind){ return sfx(kind); };
   function sfx(kind){
     if(!audioUnlocked) return;
     if(!ensureAC()) return;
@@ -1568,6 +1576,7 @@
 
   /* ===== v15：圖片燈箱 + COURSE 目錄 ===== */
   (function(){
+    function sfx(kind){ try{ if(window.__sfx) window.__sfx(kind); }catch(e){} }
     var lb=document.getElementById('imgLightbox'), lbi=document.getElementById('lbImg'), lbc=document.getElementById('lbCap');
     /* 把燈箱移出 body：body 有 transform:scale() 會連帶縮小 fixed 子元素，移掛到 html 才能讓前景圖真正全視口放大 */
     document.documentElement.appendChild(lb);
@@ -1579,17 +1588,24 @@
       lbi.src=im?im.src:it.getAttribute('src');
       lbc.textContent=it.getAttribute('data-lb')||'';
       lbCount.textContent=(lbIdx+1)+' / '+lbGroup.length;
-      function orient(){ lbBox.classList.toggle('portrait', !!(lbi.naturalHeight>=lbi.naturalWidth*0.95)); }
+      function orient(){
+        lbBox.classList.toggle('portrait', !!(lbi.naturalHeight>=lbi.naturalWidth*0.95));
+        /* 僅「超長圖」（高/宽 > 1.9，如長截圖、條漫）改為大寬度 + 燈箱內上下滾動；普通豎圖(3:4等)仍完整 contain 顯示 */
+        var tall = !!(lbi.naturalWidth && lbi.naturalHeight > lbi.naturalWidth*1.9);
+        lbBox.classList.toggle('tall', tall);
+        lbBox.scrollTop = 0;
+      }
       if(lbi.complete&&lbi.naturalWidth) orient();
-      else { lbBox.classList.remove('portrait'); lbi.onload=orient; }
+      else { lbBox.classList.remove('portrait'); lbBox.classList.remove('tall'); lbi.onload=orient; }
     }
     function openLb(it){
-      var sec=it.closest('.screen');
-      lbGroup=Array.prototype.slice.call((sec||document).querySelectorAll('[data-lb]'));
+      var grp=it.getAttribute('data-lb-group');
+      if(grp){ var box=it.parentElement; lbGroup=box?Array.prototype.slice.call(box.querySelectorAll('[data-lb]')):[it]; }
+      else { var sec=it.closest('.screen,.pf-panel'); lbGroup=Array.prototype.slice.call((sec||document).querySelectorAll('[data-lb]')); }
       lbIdx=Math.max(0,lbGroup.indexOf(it));
       renderLb(); lb.classList.add('open');
     }
-    function closeLb(){ lb.classList.remove('open'); lbBox.classList.remove('portrait'); }
+    function closeLb(){ lb.classList.remove('open'); lbBox.classList.remove('portrait'); lbBox.classList.remove('tall'); }
     document.addEventListener('click',function(e){
       var it=e.target.closest('[data-lb]');
       if(it){ openLb(it); return; }
@@ -1610,20 +1626,19 @@
 
     var COURSE=window.COURSE=[
       {no:'01',name:'GITHUB REMIX',wip:false,desc:'Fork 開源模板並真嫁接，保留骨架、重寫視覺。',
-       body:['以 tailwindtoolbox/Landing-Page（MIT，純靜態單頁）為外殼：保留它的導航列、Hero 兩欄柵格、section 分段與頁腳，把本站可互動舞台整塊嫁接進 STATION 段（原 11 屏，其中 COURSE 屏與頁面下方成果段重複，嫁接時移除，留 10 屏），再包一層思源宋體＋淺粉波點底紋＋描金細節的外殼。第四輪依回饋把 STATION 標題列整行拿掉、舞台吃滿一屏（100vh），首屏由深色菱格換成淺粉波點配深酒紅字；第五輪把課程成果改成頁面下方六張可點的卡片（VIEW 開同款雕花框彈窗、PREV / NEXT 翻頁），舞台外底換成棕底粉菱格，頂欄新增頁面音樂鍵（循環播放情緒回收站Pt2，捲進舞台自動暫停、離開自動接回）。',
+       body:['以 tailwindtoolbox/Landing-Page（MIT，純靜態單頁）為外殼：保留它的導航列、Hero 兩欄柵格、section 分段與頁腳，把本站可互動舞台整塊嫁接進 STATION 段（原 11 屏，其中 COURSE 屏與頁面下方成果段重複，嫁接時移除，留 10 屏），再包一層思源宋體＋淺粉波點底紋＋描金細節的外殼。第四輪依回饋把 STATION 標題列整行拿掉、舞台吃滿一屏（100vh），首屏由深色菱格換成淺粉波點配深酒紅字；第五輪把課程成果改成頁面下方五張可點的卡片（VIEW 開同款雕花框彈窗、PREV / NEXT 翻頁），舞台外底換成棕底粉菱格，頂欄新增頁面音樂鍵（循環播放情緒回收站Pt2，捲進舞台自動暫停、離開自動接回）。',
              '改動集中在四處：① 原本鎖死的 1600×900 畫布改成 #appFrame / #appCanvas，整頁可滾動、舞台按視口等比縮放；② 原站所有 fixed 圖層改 absolute 相對舞台定位，燈箱仍掛在 root 外層保持全屏放大；③ FRIEND 屏的 scrollIntoView 改為只滾自己的列表容器，避免帶動整頁跳動；④ 語系統一繁體，頁腳保留模板 MIT 出處與授權。',
              '成品在 30楊舒喻_GitHub魔改/：index.html＋assets/＋LICENSE＋README.md＋改動說明.md＋screenshots/（改前改後對照）。你在 GitHub Fork 模板後把倉庫地址填進頁腳 #repoLink 即完成。'],
-       thumbs:['assets/course/github_before.jpg','assets/course/github_after.jpg']},
+       thumbs:['assets/course/github_before.jpg','assets/course/github_after.jpg','assets/course/github_repo.jpg']},
       {no:'02',name:'SKILLS & EXPERT',wip:false,desc:'用「遊戲 UI 設計師」專家產出整套介面。',
-       body:['在 WorkBuddy 中呼叫「遊戲 UI 設計師」專家，協同產出這套五屏可互動 OC 檔案站的版式、配色、動效與元素規格。專家角色負責把關視覺一致性，我再逐屏微調到 v13 定稿。']},
-      {no:'03',name:'CRAWL4AI',wip:false,desc:'採集腳本與 oc_reference_samples.json。',
-       body:['以 crawl4ai 跑通網頁採集，產物為採集腳本與 oc_reference_samples.json，用來收集 OC 視覺風格的參考樣本，作為手繪設定與介面配色的對照資料。頁面展示位預留，可點開查看採集流程說明。']},
+       body:['在 WorkBuddy 中呼叫「遊戲 UI 設計師」專家，協同產出這套五屏可互動 OC 檔案站的版式、配色、動效與元素規格。專家角色負責把關視覺一致性，我再逐屏微調到 v13 定稿。'],
+       thumbs:['assets/course/skills_expert_01.jpg','assets/course/skills_expert_02.jpg']},
+      {no:'03',name:'CRAWL4AI',wip:false,desc:'自寫 Python 爬蟲：22 個網址、四個題目、約 65 萬字資料庫。',
+       body:['我写了一个很小的 Python 程序，叫“爬虫”。它的工作就是：我把 22 个网址写进一张清单，它替我一个个打开，把网页里的正文抄下来，再按四个题目整理成一份资料库——同人文写作技巧 4 篇、北欧神话元素 4 篇、希腊神话元素 6 篇、OC 素材 8 篇，加起来大约 65 万字。它还会自动跳过菜单、广告和页脚，只留正文。以前的版本只抓了两个 GitHub 页面，抓回来多半是菜单，没什么用；这次换成了真正的文章网站，四个题目都能搜到能用的内容，比如同人写法、九界和世界树、十二主神和神谱、OC 设定流程和配色。']},
       {no:'04',name:'KNOWLEDGE BASE',wip:false,desc:'公版文本上傳知識庫生成文獻綜述。',
        body:['從 Project Gutenberg 下載公版文本（《傲慢與偏見》《呼嘯山莊》《羅密歐與朱麗葉》《雪國》及神話相關書籍），上傳 WorkBuddy 知識庫，由「從單本著作到綜述」的流程整理成文獻綜述，作為本課知識庫構建項目的實踐。']},
-      {no:'05',name:'IMAGE MAKING',wip:true,desc:'白底轉透明、統一規格、描金、拼圖、批次導出。',
-       body:['本項正在進行中：所有角色插畫均為本人手繪，不做 AI 生圖，而是做手繪圖的處理流水線——白底轉透明、統一尺寸、加描金邊框、前後對比拼圖、批次導出 webp/png。完成後回填三張縮略圖與流水線說明。'],thumbs:['assets/about/bjd_01.jpg','assets/about/bjd_05.jpg','assets/about/oc_01.jpg']},
-      {no:'06',name:'CODE TO VIDEO',wip:true,desc:'Pillow 逐幀繪製 + ffmpeg 合成 20 秒短片。',
-       body:['本項正在進行中：以 Python + Pillow 逐幀繪製、ffmpeg 合成一支約 20 秒的 OC 短片，素材全部取自本站手繪圖與背景，無對白、配三行繁體字幕與淡入淡出。成片命名 oc_short.mp4。']}
+      {no:'05',name:'CODE TO VIDEO',wip:false,desc:'三支短片：Q 版眨眼浮動、封面運鏡視差、九表情輪播。',
+       body:['本項交出三支短片，做的都是站上看得見的動態。① 兩個 Q 版小人：桃姬九日與奈奈，眼睛一開一合、身體上下浮動、輕輕搖擺——這原本是網站用 CSS 動畫寫的即時效果，這裡把動畫逐格停下來、一格一格抓成畫面，再合成 9.6 秒的循環短片。② 封面原稿的運鏡：稿子會自己慢慢推近、拉遠、左右搖擺（16 秒一輪），同時跟著滑鼠移動——滑鼠移到哪裡，畫面就往那邊偏一點（左右 ±16px、上下 ±9px）；短片裡加了一個指針，重現這個互動。③ 九張表情圖的輪播：把九張桃姬九日的表情依序排好，每 1.5 秒換一次臉，換的時候先壓扁、再彈起、再落定，整張圖跟著輕輕浮動，像 Q 版小人在換表情；這支用 Python（Pillow）逐格畫、ffmpeg 合成，13.5 秒、1080×1080。三支短片都沒有聲音，點下方按鈕即可播放。']}
     ];
     var grid=document.getElementById('courseGrid');
     if(!grid){ grid={appendChild:function(){},addEventListener:function(){}}; }   /* v9：舞台不再有 COURSE 屏，略過 rendering */
@@ -1640,8 +1655,9 @@
       var c=COURSE[i];
       var h='<h3>'+c.no+' · '+c.name+'</h3><div class="cm-sub">AI &amp; SOCIAL SCIENCE · COURSE OUTCOME</div>';
       if(c.wip) h+='<div class="cm-ph">本項進行中 · 完成後回填成品</div>';
-      if(c.thumbs){ h+='<div class="cm-thumbs">'; c.thumbs.forEach(function(t){ h+='<img src="'+t+'" alt="">'; }); h+='</div>'; }
+      if(c.thumbs){ h+='<div class="cm-thumbs">'; c.thumbs.forEach(function(t,k){ h+='<img src="'+t+'" alt="'+c.name+' 對照圖 '+(k+1)+'" data-lb="'+c.no+' '+c.name+' · 對照圖 '+(k+1)+'" data-lb-group="course-'+c.no+'">'; }); h+='</div>'; }
       c.body.forEach(function(p){ h+='<p>'+p+'</p>'; });
+      if(window.KB) h+=window.KB.buttonsHtml(c);
       cmb.innerHTML=h; cm.classList.add('open');
     }
     grid.addEventListener('click',function(e){
@@ -1653,6 +1669,214 @@
       if(e.key==='Escape'&&cm.classList.contains('open')) cm.classList.remove('open');
       if(cm.classList.contains('open')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) e.stopPropagation();
     },true);
+
+    /* ===== v27：04 文獻綜述全文閱讀器（兩份綜述，一字不減） ===== */
+    window.VID = (function(){
+          var items = [
+            {key:'mascots', label:'兩個 Q 版小人：眨眼與浮動', title:'01 · 兩個 Q 版小人：眨眼與浮動（9.6 秒）',
+             src:'assets/video/outcome_01_mascots.mp4', poster:'assets/video/outcome_01_poster.jpg',
+             cap:'桃姬九日與奈奈：眼睛一開一合，身體上下浮動、輕輕搖擺——站上左下角那兩個 Q 版小人原本的動態（眨眼 3.2／3.7 秒一輪，浮動 3.8／4.5 秒一輪）。'},
+            {key:'cover', label:'封面原稿：自走運鏡與滑鼠視差', title:'02 · 封面原稿：自走運鏡與滑鼠視差（12 秒）',
+             src:'assets/video/outcome_02_cover.mp4', poster:'assets/video/outcome_02_poster.jpg',
+             cap:'稿子自己慢慢推近、拉遠、左右搖擺（16 秒一輪）；滑鼠移到哪裡，畫面就往那邊偏一點（左右 ±16px、上下 ±9px）。'},
+            {key:'expr', sq:true, label:'九種表情：換臉輪播', title:'03 · 九種表情：換臉輪播（13.5 秒）',
+             src:'assets/video/outcome_03_expressions.mp4', poster:'assets/video/outcome_03_poster.jpg',
+             cap:'九張表情依序輪播，換臉時先壓扁、再彈起、再落定，全程跟著輕輕浮動（1080×1080）。'}
+          ];
+          var box=null, vid=null, ttl=null, cap=null, built=false;
+          var css =
+            '.vid-player{position:fixed;inset:0;z-index:132;display:none;align-items:center;justify-content:center;padding:24px;' +
+              'background:rgba(30,10,18,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}' +
+            '.vid-player.open{display:flex}' +
+        '.vid-box.square{width:min(720px,72vh,88vw)}' +
+            '.vid-box{width:min(1080px,95vw);max-height:94vh;display:flex;flex-direction:column;background:#150810;' +
+              'border:2px solid #C59A54;box-shadow:0 22px 70px rgba(12,2,6,.62);overflow:hidden}' +
+            '.vid-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;' +
+              'background:#2A1019;border-bottom:1px solid rgba(197,154,84,.5)}' +
+            '.vid-title{font-family:"Noto Serif SC","Source Han Serif SC",serif;font-size:1.02rem;font-weight:700;' +
+              'color:#F3D9A8;letter-spacing:.04em;line-height:1.4}' +
+            '.vid-close{flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;background:#8E2E40;' +
+              'border:2px solid #C59A54;color:#F6DFB4;font-size:17px;line-height:1}' +
+            '.vid-close:hover{background:#6E1F30}' +
+            '.vid-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0C0408}' +
+            '.vid-stage video{display:block;width:100%;max-height:72vh;background:#0C0408;object-fit:contain}' +
+            '.vid-cap{flex:none;padding:11px 22px 14px;font-family:"Noto Serif SC","Source Han Serif SC",serif;' +
+              'font-size:.9rem;line-height:1.75;color:#EBC7D2;background:#200B14;border-top:1px solid rgba(197,154,84,.32)}';
+          function build(){
+            if(built) return; built=true;
+            var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+            box=document.createElement('div'); box.className='vid-player'; box.id='vidPlayer';
+            box.innerHTML = '<div class="vid-box" role="dialog" aria-modal="true">' +
+              '<div class="vid-head"><span class="vid-title" id="vidTitle"></span>' +
+              '<button class="vid-close" id="vidClose" type="button" aria-label="Close">✕</button></div>' +
+              '<div class="vid-stage"><video id="vidEl" controls playsinline preload="metadata"></video></div>' +
+              '<div class="vid-cap" id="vidCap"></div></div>';
+            document.documentElement.appendChild(box);
+            vid=document.getElementById('vidEl'); ttl=document.getElementById('vidTitle');
+            cap=document.getElementById('vidCap');
+            document.getElementById('vidClose').addEventListener('click', close);
+            box.addEventListener('click', function(e){ if(e.target===box) close(); });
+            document.addEventListener('keydown', function(e){
+              if(e.key==='Escape' && box.classList.contains('open')){ e.stopPropagation(); close(); }
+            }, true);
+          }
+          function find(key){ for(var i=0;i<items.length;i++){ if(items[i].key===key) return items[i]; } return null; }
+          function open(key){
+            var it=find(key); if(!it) return;
+            build();
+            ttl.textContent=it.title; cap.textContent=it.cap;
+            vid.poster=it.poster; vid.src=it.src;
+            box.classList.add('open');
+        if(box.firstElementChild) box.firstElementChild.classList.toggle('square', !!it.sq);
+            document.documentElement.style.overflow='hidden';
+            try{ vid.currentTime=0; }catch(e){}
+            var pr=vid.play(); if(pr && pr.catch) pr.catch(function(){});
+          }
+          function close(){
+            if(!box) return;
+            try{ vid.pause(); }catch(e){}
+            box.classList.remove('open');
+            var sm=document.getElementById('sm'), cm=document.getElementById('courseModal');
+            var still=(sm && sm.classList.contains('open')) || (cm && cm.classList.contains('open'));
+            if(!still) document.documentElement.style.overflow='';
+          }
+          function buttonsHtml(c){
+            if(!c || c.no !== '05') return '';
+            var h='<div class="kb-doc-list"><div class="kb-doc-hint">點擊下方按鈕，播放三支短片（無聲・可直接播放・可全螢幕）：</div>';
+            items.forEach(function(it){
+              h += '<button class="kb-doc-btn" type="button" data-vid="' + it.key + '"><b>▶</b>' + it.label + '</button>';
+            });
+            h += '</div>';
+            return h;
+          }
+          document.addEventListener('click', function(e){
+            var b=(e.target && e.target.closest) ? e.target.closest('[data-vid]') : null;
+            if(b) open(b.getAttribute('data-vid'));
+          });
+          return { open: open, close: close, buttonsHtml: buttonsHtml, items: items };
+        })();
+    window.KB = (function(){
+      var docs = {
+        "同人文写作技巧：爬虫资料总结": "\u003cdiv class=\"kb-doc-title\"\u003e同人文写作技巧：爬虫资料总结\u003c/div\u003e\n\u003cdiv class=\"kb-sub\"\u003e课程成果 03（CRAWL4AI）配套阅读材料 · 据 4 个公开网页整理\u003c/div\u003e\n\u003cp class=\"kb-p\"\u003e本文件是课程成果 03（CRAWL4AI）的配套阅读材料，内容全部来自 2026 年 12 月 30 日用 crawl4ai 抓取的 4 篇公开网页，共约 3.05 万字。四篇材料分别是写作工具站的指南文章、B 站专栏的经验随笔、话本小说平台的同人教程章节，以及一篇英文同人写作长指南。下面按“动笔之前、人物、节奏、常见梗、发布与边界”五个方面归并它们的要点，文末列出全部来源和网址。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e一、动笔之前：先选切入点，再搭骨架\u003c/h2\u003e\n\u003ch3 class=\"kb-h3\"\u003e1. 五种切入方式与“开写确认单”\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003e马良写作的《同人文怎么写》把同人的切入方式分成五类：写原作前传，适合对配角特别有感情的人；补原作中的空白，把原作一笔带过的时间段展开；写原作后续，交代结局之后发生了什么；做 What if 改写，让某个关键事件换一种结果；或者写平行世界、AU，人物不变只换世界观（现代、校园、末世等）。文章还附了一张“同人开写前确认单”，一共九个空：原作是什么；想写的时间点（原作前、原作中、原作后或平行世界）；一句话写清改动点“如果……会怎样”；主角是原作角色还是原创角色；必须保留的原作设定（世界规则、人物性格、关键事件）；要改写的部分；每个主要角色记两句最像他的台词的“口吻笔记”；读者最期待的名场面或关系；自己的原创部分（新冲突、新角色、新结局）。文章建议发布前还要查一下目标平台的同人分区和标签规则。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e2. 三幕加章节卡：先有大纲再开写\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003e话本小说《同人创作入门实战要点 10》拆了新手最容易相信的三句话，第一句就是“凭灵感写最有激情，列大纲会束缚我”。作者用自己六七个断更的坑说明：卡文往往不是灵感不够，而是结构没搭，她还引用“有详细大纲的作者完本率高出三倍多”的说法（原文引用，未给出处）。对同人入门，她推荐最简版的“三幕 + 章节卡”：第一幕占前 20%，把这篇同人的新设定立住，例如 ABO、校园 paro、时间倒流，先让读者知道游戏规则；第二幕占中间 60%，展开核心冲突，写清 CP 之间到底在拧巴什么（身份差、误会、外部反派或内心障碍），这一段最长也最容易崩，必须有清晰的事件链；第三幕占后 20%，解决、收束、给情感落点。再把三幕拆成 8 到 12 张章节卡，每张只写一句话：“这章发生什么 + 这章结尾留什么钩子”。文章强调同人比原创更需要大纲，因为要在原作的时间缝里塞自己的剧情，不规划就很容易和原作时间线撞车。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e3. 事件与故事的区别\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003eB 站专栏《怎么写同人》把“事件”和“故事”分开：复习了但没考好，是一个事件；经历了怎样的磨难、付出了什么努力、最终还是没考好，才是故事。事件是一句话能说清的情节轮廓，故事是铺展开情绪与细节的事件肌理，写同人最关键的就是完成从事件到故事的转化。文章把同人分成两类：角色同人是“基于作者对角色理解下的对角色行为的重构”，要想“这个角色碰到这样的事会怎么想、怎么做”，是去发现角色的喜怒哀乐，而不是把角色当成牵线木偶；世界观同人则要提出一个精妙的假设，再像解谜一样推演整个世界在这个前提下的反应，上限更高，但对文字功底要求也更高。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e二、把原作人物写准：不 OOC 的几条办法\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e马良写作给出三条底线：一是记台词，给每个主要角色记两三句最像他的台词，写对话前先读一遍；二是守住动机，人物可以变，但变化要有原因，原作里冷静的角色突然冲动，就要写出是什么逼他这样；三是关系有来处，人物关系的变化要从原作关系出发，读者会用原作情节检验每一步。加入原创角色时，要让他有自己的目标，并对原作人物产生真实影响，不能只做旁观者或万人迷。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e话本小说的文章给了一个更具体的配比：原作元素保留 60% 到 70%，原创情节注入 30% 到 40%。原作元素包括角色的核心性格底色（遇事的第一反应）、说话节奏和用词习惯、角色之间已有的关系张力，以及世界观的基本规则；原创注入的是新情境、新事件、新支线人物、新的情感推进点。作者举了写相柳的例子：第一稿让相柳哭着求小夭别走，她认为相柳宁死也不会“求”，可以难过、动摇、说一句违心的“你走吧”，但不会跪下求人。文中还引用“角色还原度 85% 以上的同人读者留存率高出近一半”的说法（未给出处），用来说明“魔改才出彩”其实和读者直觉相反。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e英文指南 StoryGenerator 把 OOC 归为三个原因：词汇漂移，每个角色都有会说和绝不会说的词，动笔前可给每个主要角色列一张“十词表”，五个常说、五个绝不说；情感捷径，一个戒备的角色不会因为剧情需要表白就突然敞开心扉，要让他用自己的方式表白，比如绕弯、发火或被打断；作者入侵，角色突然拥有作者本人的立场、爱好或笑点，读者会立刻察觉。它还给出两个测试：去提示语的纯对话测试，把对话里的“某某说”删掉交给同圈读者，看能不能分辨谁在说话；原作台词并排测试，把自己写的台词和原作真台词放在一起，节奏明显不同就重写。人物当然可以成长和改变，但改变要在情节里挣得，不能假定。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e三、节奏、钩子与伏笔\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e话本小说总结了两种“节奏病”：从头甜到尾，全是糖没有冲突，读者看三章就腻；从头虐到尾，每章都在掏心，读者两章就累到关掉。好节奏要有呼吸，紧一段松一段。作者的办法是写完大纲后给每一章标一个 1 到 10 的“情绪温度”，1 是日常糖水，10 是全文最高潮，把数字连成曲线，如果是一条直线，无论高低都要改。开头一两章尤其重要，读者刷 LOFTER 或 AO3 时，决定追不追就在前 500 字，所以第一章必须有一个钩子：反常的场景、一个悬念，或一句让人想往下读的对白，不要花两千字交代背景。伏笔则是低成本高回报的技巧：前面随手提一句“他左手腕上有道疤”，后面在情感爆发点回收，读者会很满足。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eStoryGenerator 对长篇同人的节奏给出更细的操作：发第一章之前先把整篇的一句话大纲列到结尾；每一章只安排一个任务，一个揭示、一次升级或一次关系变化，两个也行，零个就致命；各章长度尽量一致，不要从 800 字突然跳到 9000 字；章末要落在转折上，不要停在“某人去睡觉”这种收束；先存三章稿再公布更新计划；写下一章前重读上一章，这是最便宜的连续性修复。它给了一个 6 万字、20 章的大致骨架：1 至 4 章建立情境和欲望，5 至 9 章复杂化，10 至 11 章给出让原计划不可能继续的中点反转，12 至 16 章提高代价，17 至 18 章高潮，19 至 20 章落地后果。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e四、八种常见梗：引擎和翻车点\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003eStoryGenerator 的观点是，梗（trope）不是陈词滥调，而是读者主动选择的“约定”，作者要做的是兑现约定，再在其中加一个意外。文章逐一拆了八种常见梗的运作方式：\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Enemies to Lovers（敌人变恋人）：引擎是“被迫接近 + 不得不佩服对方的能力”，转折应写成一个小瞬间，比如一方以为没人看见时做了件善事，被另一方看到，而且不要让他们在接下来三章里承认；失败于敌意没有来由。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Slow Burn（慢热）：靠延迟满足，必须在每一章都有一个可量化的推进：一次触碰、一个共享的秘密、一次牺牲、一条新信息。可以在笔记里列“阶梯”，如第 4 章共伞、第 7 章为保护对方撒谎、第 11 章注意到对方记住了自己的咖啡口味；没有台阶的章节就是水章。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Hurt/Comfort（受伤与安慰）：安慰才是人物揭示，受伤只是借口；安慰的篇幅应是受伤的两倍，而且照顾者可以明显不擅长照顾人，笨拙的温柔比熟练的温柔更动人。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Found Family（重建家庭）：靠细小的日常细节成立，读者不会为一句忠诚宣言感动，却会被“有人记得另一个人喝茶放几块糖”打动；建立一个重复的仪式（周四晚饭、共同家务、固定的拌嘴），然后威胁它，威胁就是情节。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Coffee-Shop AU（咖啡店平行世界）：作用是减压，把情节风险拿掉，让人格撑起故事，风险是“什么都没发生”；要给日常设定一个真实的问题，比如租约到期、亲戚不断上门、对街开了竞争对手。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Fake Dating（假恋爱）：看的是表演和真心之间的缝，每场公开戏都是两个人越演越熟的谎言；最好的一拍是其中一人即兴编了一个细节，结果编的是真的，比如随口编的纪念日正好有真实意义。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Time Loop（时间循环）：重复能在压力下揭示人物，危险是无聊，所以绝不两次用相同方式展示同一个循环；可按“困惑—试验—绝望—接受”四段安排，读者看出规律后，循环本身只用一段话概括，只完整写有变化的那些次。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· Canon Divergence（原作分歧）：只改一件事，然后诚实地推演后果；动笔前用一句话写出改了什么，例如“如果那封信晚到一天”，再列出五件必须随之改变的事，如果列不出，就换一个分歧点。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e五、发布、标签与法律边界\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003eStoryGenerator 认为标签不是装饰，在存档站上它同时是搜索索引和内容警示：要标配对、分级和梗，因为读者靠这三样找到你；对可能冒犯的内容要诚实、具体地预警，少标是永久失去读者最快的方式，多标则没有损失；还要标结局状态（HE、BE、开放结局）；段子放在作者注里，不要放进必填标签。简介可按“情境—复杂化—疑问”的公式写两三句，不写“第一篇文写得不好请见谅”这类客套。法律与伦理方面，文章列了五条：保持非商业，不卖同人、不设付费墙、不接同人约稿；尊重公开表示不想被写同人的作者；不复制原文，可以引用短句但不能整段搬运；注明原作；遵守所在平台的规则。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e六、对 OC 项目的直接用法\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e这四篇材料可以直接套到桃姬九日与奈奈的同人或 IF 线上：先用“开写确认单”固定改动点和必须保留的设定；给两位主角各列一张“十词表”和两句原作口吻台词，写对话前后对照，防止 OOC；用三幕结构和 8 至 12 张章节卡搭大纲；用 1 到 10 的情绪温度曲线检查节奏，必要时安排停顿与钩子；发布前再查平台规则。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e来源与网址\u003c/h2\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[1] 《同人文怎么写｜同人小说写作方法：选切入点、写准人物、加入原创（附开写确认单）》，马良写作，约 3967 字。https://maliangwriter.com/guides/fanfiction-writing-guide/\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[2] 《怎么写同人》，哔哩哔哩专栏（作者：八幡你个八幡），约 1451 字。https://www.bilibili.com/opus/1123394884370169865\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[3] 《同人创作入门实战要点 10｜《话本同人创作入门指南》第 11 章》，话本小说（作者：太初之始），约 4816 字。https://www.ihuaben.com/book/14376701/86010940.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[4] 《Fanfiction Writing Guide: How to Write Fanfic That People Read》，StoryGenerator.io（作者：Ahmad Raza，2026-09-29），约 20269 字。https://storygenerator.io/guide/fanfiction-writing-guide/\u003c/p\u003e",
+        "北欧神话元素：爬虫资料总结": "\u003cdiv class=\"kb-doc-title\"\u003e北欧神话元素：爬虫资料总结\u003c/div\u003e\n\u003cdiv class=\"kb-sub\"\u003e课程成果 03（CRAWL4AI）配套阅读材料 · 据 4 个公开网页整理\u003c/div\u003e\n\u003cp class=\"kb-p\"\u003e本文件是课程成果 03（CRAWL4AI）的配套阅读材料，素材来自 2026 年 12 月 30 日采集的 4 个北欧神话来源，共约 15.05 万字。中文部分是一篇科普长文，英文部分包括一个神话资料站的总览、一篇入门指南和一个按地点解释九界的图解式网站。下面按“文献与世界观—创世—九界与世界树—神族与神祇—其他生灵—诸神黄昏与重生”的顺序整理要点，末尾附全部来源和网址。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e一、文献来源与基本观念\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e中文材料（人民日报客户端转载的新周刊文章，作者为神话研究者席路德）先说明了范围：今天说的北欧神话更多是民族概念，指欧洲北部日耳曼人即斯堪的纳维亚人的神话；芬兰传承自高加索一带的传统、史诗《卡勒瓦拉》，以及北欧原住民萨米人的萨满文化，都不属于这一概念。现存可查的主要有两部《埃达》：一是 1643 年发现的“诗体埃达”，约写于 9 至 13 世纪，包括 14 首神话诗；二是 13 世纪初由冰岛诗人斯诺里·斯图鲁松写成的“散文埃达”，它依据诗体埃达和一些今天已不可考的资料作诠释。Legends Library 也指出，斯诺里的《散文埃达》（约 1220 年）本是为宫廷诗人编写的工具书，却成了保存北欧宇宙结构最完整的单一来源。文章还提到，北欧人在约公元 1000 年前后完成改信基督教，瑞典的多神教传统多维持了两代，到 12 世纪彻底消失，因此后期演变可能深受基督教影响。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eLegends Library 把北欧神话的核心观念概括为“wyrd”（命运）：它像一张连神也逃不出去的必然之网。三位命运女神诺恩（Norns）——乌尔德（Urðr，已发生者）、薇儿丹蒂（Verðandi，正在发生者）、斯库尔德（Skuld，将要发生者）——坐在世界树根部的命运之井旁。Vectree 补充，她们每天从井里打水和白泥浇灌世界树，防止它腐烂，众神也在井边召开每日议事。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e二、创世：从冰与火到人类\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e几个来源的创世叙事大致一致。太初只有被称作“金恩加格鸿沟”（Ginnungagap）的虚空，北方尼福尔海姆的寒冰与南方穆斯贝尔海姆的火花相遇，融化的冰盖着原生巨人伊米尔（Ymir），一头母牛奥德姆拉（Audhumla）舔盐冰，舔出了祖先布里（Buri）。Legends Library 和 Vectree 都写到：奥丁与他的兄弟维利、维杀死了伊米尔，用他的身体造世界——肉变成大地，血变成海洋，骨变成山脉，头骨变成天空（由四个矮人托起），散落的脑子变成云；穆斯贝尔海姆的火花被固定在空中成为星辰。众神用伊米尔的眉毛围出中庭（Midgard）保护人类，用梣树和榆树造出第一对男女阿斯克（Askr）和恩布拉（Embla）。Vectree 还提到，伊米尔的眉毛围墙让人类与巨人隔开。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e三、九界与世界树\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e中文文章强调：诗体埃达中有一首诗提到“九界”（Níu Heimar），但现存资料没有任何一份给出完整列表，今天常见的九界列表是学者根据材料重构的整理。综合几个来源，九界包括：阿斯加德（Asgard，亚萨神族的居所）、华纳海姆（Vanaheim，华纳神族的居所）、亚尔夫海姆（Alfheim，光精灵的居所）、中庭（Midgard，人类世界）、约顿海姆（Jotunheim，巨人的土地）、斯瓦塔尔法海姆（Svartalfheim，又称尼达维勒 Niðavellir，矮人的世界）、尼福尔海姆（Niflheim，雾与冰的原初之地）、穆斯贝尔海姆（Muspelheim，火与熔岩的原初之地）、赫尔海姆（Helheim，部分死者的国度）。Vectree 对九界的写法略带保留，提到学界对个别界的位置和赫尔是否独立于尼福尔海姆仍有争论。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e连接九界的是世界树尤加特拉希（Yggdrasil）。Vectree 解释，这个名字可能意为“奥丁的坐骑”（Yggr 是奥丁的别名之一），因为世界树曾是奥丁的绞刑架：他刺穿自己、倒吊在树上九天九夜，换来了符文的秘密。世界树有三条根，分别伸向命运之井乌尔德之泉、智慧之井密米尔之泉和赫瓦格密尔泉；树顶有一只鹰，鹰眼前停着一只隼，松鼠拉塔托斯克（Ratatoskr）在鹰和树根的龙尼德霍格（Níðhöggr）之间来回传话和辱骂，四只鹿啃食树叶。中文文章提醒，树被野兽一点点啃食，象征着它注定死亡，也象征围绕它的宇宙终将毁灭。阿斯加德有英灵殿瓦尔哈拉（Odin 挑选的阵亡战士 einherjar 在此宴饮和训练，等待最后一战），还有奥丁的高台希利德斯凯拉夫（Hliðskjálf），可以俯瞰所有世界；海姆达尔是彩虹桥比弗罗斯特的守卫，传说诸神黄昏时穆斯贝尔海姆的火巨人会骑马冲过桥，桥会在他们脚下断裂。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e赫尔海姆并不是基督教意义上的惩罚之地。Vectree 写道，去那里的路要向下、向北越过约尔河，过一座金色屋顶的桥，由少女莫德古德把关，还要经过猎犬加尔姆；赫尔的长厅叫埃琉德尼尔，是一种灰色、阴影般的存在状态。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e四、神族：亚萨、华纳与巨人\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e北欧神族主要分两支：亚萨神族（Æsir）包括奥丁、索尔、弗丽嘉、提尔、巴德尔、海姆达尔等，常与战争、权力、秩序和保护相连；华纳神族（Vanir）包括尼约德、弗雷、弗蕾亚，常与生育、财富、海洋和一种名为 seiðr 的魔法相连。两支之间发生过战争，战后议和并交换人质，于是重要的华纳神祇也与亚萨神族并列。Legends Library 强调，这条界线不是硬性的，个别神可以身兼多种职能，而且两组神族之间“战争与丰饶、天空与大地、秩序与墙外混沌”的张力才是北欧神学的核心。约顿巨人的“巨人”只是习惯译法，并不由体型定义；他们与神为敌，但神也常与他们通婚、向他们求智慧，并不是统一的邪恶军队。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e主要神祇\u003c/h3\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 奥丁（Odin）：智慧、战争、死亡、诗与魔法的神，也是众神之父。他为喝密米尔之泉的一口智慧之水献出一只眼睛；两只渡鸦胡金（Huginn，思想）和穆宁（Muninn，记忆）每天飞出去带回消息，两只狼基利和弗雷基分享他的食物，八足马史莱普尼尔是最快的坐骑，长枪冈格尼尔从不失手；他在诸神黄昏时被巨狼芬里尔吞下。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 索尔（Thor）：雷电之神，手持锤子米约尔尼尔，驾两只山羊（Tanngrisnir 与 Tanngnjóstr）拉的战车，诸神与人类的保护者。Kori Story 还讲到，他的山羊每天被宰杀作食物，第二天用锤子祝福即可复活，所以战车才能一直开下去。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 弗蕾亚（Freyja）：华纳神族最重要的女神，美丽、爱情、生育、魔法与阵亡者的女神，掌管弗尔克范格，诸神黄昏时与奥丁各分一半阵亡者。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 洛基（Loki）：最有歧义的人物，出身巨人却是奥丁的血盟兄弟，善于变形，为众神做事却最终把他们推向毁灭。他的三个孩子是巨狼芬里尔、世界巨蟒耶梦加得和死者女主赫尔；中文文章说他在诸神、巨人和其余生灵之间占据非常矛盾而独特的位置。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 巴德尔（Baldr）：奥丁与弗丽嘉之子，和平、真理与光之神，几乎被所有生灵喜爱。弗丽嘉让万物起誓不伤害他，只漏了槲寄生；洛基用槲寄生制成箭，让盲眼的霍德尔掷出，巴德尔死去。信使赫尔莫德骑着史莱普尼尔去冥界求情，赫尔说只要世上每一个生灵都为巴德尔哭泣，他就能回来；但巨人女洛基拒绝哭泣，巴德尔留在冥界。中文文章提到，巴德尔是亚萨神中唯一品行无瑕的神，无辜而死，因此带有基督教殉道者的形象。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 提尔（Tyr）：战争与正义的一手之神（为捆住巨狼芬里尔而失去右手）；海姆达尔是守护众神通往人类世界的彩虹桥之神。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e五、其他生灵与诸神黄昏\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e除了神与巨人，还有矮人（精湛的工匠，打造了神的宝物）、精灵（光精灵被斯诺里称为“比太阳还美丽”，暗精灵或树精的身份在学界仍有争议）和命运三女神。Legends Library 把诸神黄昏（Ragnarök）概括为：芬布尔之冬、吞掉太阳的狼、神与巨人的最终决战、九界被大火焚烧。中文文章补充了关键的殉难与复仇桥段：奥丁被芬里尔吞下，索尔与巨蟒同归于尽；世界树在火中颤抖，大地沉入海中。但故事并不止于毁灭——Kori Story 写到诸神黄昏之后的毁灭与重生：男人里普特拉西尔和女人莉芙躲在世界树的树干里幸免，他们将成为新世界的人类祖先；Vectree 也把诸神黄昏视为一个循环的终点与起点。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e六、对 OC 项目的取材点\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e这些材料可以直接为桃姬九日与奈奈的世界观提供结构：九界与世界树可以对应界面里的空间分区与背景；符文的获得故事（倒吊九天、以眼睛换智慧）适合做“代价换力量”的设定；命运三女神和 wyrd 的“连神也逃不掉的必然”，正好呼应“两个被判定不会爱的人互相救赎”的母题；洛基、芬里尔、巴德尔等角色的复杂立场也可以作为原创角色塑造的参照。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e七、常见误读与取材提醒\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e把四个来源放在一起看，有几处容易在写作时弄混。第一，洛基不是索尔的弟弟，而是奥丁的血盟兄弟，出身巨人族，在诸神黄昏中扮演推动者的角色；第二，北欧诸神不是永生的，他们会在诸神黄昏中死去，世界也会毁灭再重生，这和许多现代奇幻作品的设定不同；第三，九界的名单并非《埃达》原文给出的，而是学者根据零散材料重构的教学版本，不同来源对赫尔海姆与尼福尔海姆的关系、斯瓦塔尔法海姆的位置都有分歧；第四，现存神话经过了基督教时期的记录，巴德尔的故事就被一些学者认为带有殉道者色彩，理解这一点有助于避免把后世改编当成原始信仰。中文文章还提到二十世纪纳粹曾挪用北欧神话做政治宣传，这是需要警惕的滥用。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e来源与网址\u003c/h2\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[1] 《《洛基》口碑爆棚：真正的北欧神话，比漫威精彩多了》，人民日报客户端·人民号（新周刊，2021-06-27），约 9427 字。https://www.peopleapp.com/rmharticle/30022496128\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[2] 《Norse Legends: Myths, Gods, and Sagas of the Vikings》，Legends Library，约 27958 字。https://www.legendslibrary.xyz/norse-legends/\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[3] 《Norse Mythology Explained: Odin, Thor, Loki, Nine Worlds &amp; Ragnarök》，Kori Story，约 88465 字。https://koristory.com/norse-mythology-explained-en/\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[4] 《Norse mythology, explained part by part》，Vectree，约 24669 字。https://vectree.io/c/norse-mythology\u003c/p\u003e",
+        "希腊神话元素：爬虫资料总结": "\u003cdiv class=\"kb-doc-title\"\u003e希腊神话元素：爬虫资料总结\u003c/div\u003e\n\u003cdiv class=\"kb-sub\"\u003e课程成果 03（CRAWL4AI）配套阅读材料 · 据 6 个公开网页整理\u003c/div\u003e\n\u003cp class=\"kb-p\"\u003e本文件是课程成果 03（CRAWL4AI）的配套阅读材料，素材来自 2026 年 12 月 30 日采集的 6 个希腊神话来源，共约 21.38 万字。其中五个来自 Theoi Project（神谱总览、十二奥林匹斯神、提坦神、英雄与反派、赫西俄德《神谱》），一个来自 PrepScholar 的宙斯专题。下面按“神谱与代际—八类神—十二主神—宙斯专题—英雄与怪物”的顺序整理，末尾附全部来源和网址。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e一、神谱与代际：从混沌到奥林匹斯\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e赫西俄德《神谱》（Theoi 的英译本，Evelyn-White 1914 年 Loeb 版）提供了希腊神话最系统的起源叙事：最初是卡俄斯（Chaos，一片荒芜的空虚），接着出现盖娅（Gaia，大地）、塔耳塔罗斯（Tartarus，地底深渊）和厄洛斯（Eros，爱）。盖娅独自生下乌拉诺斯（Heaven，天空），又与乌拉诺斯结合生下十二位提坦：六男（俄刻阿诺斯、科俄斯、克瑞俄斯、许配利翁、伊阿佩托斯、克洛诺斯）和六女（忒亚、瑞亚、忒弥斯、谟涅摩绪涅、福柏、忒堤斯）。之后又生下三个独眼巨人库克罗普斯和三个百臂巨人（科托斯、布里阿瑞俄斯、古埃斯），乌拉诺斯把百臂巨人扔进塔耳塔罗斯，盖娅愤怒，怂恿孩子反抗。只有最小的克洛诺斯敢做：他埋伏起来，用一把锯齿镰刀割下父亲的生殖器，成为提坦神的统治者，与妹妹瑞亚结合。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e克洛诺斯和瑞亚生下赫斯提亚、德墨忒耳、赫拉、哈得斯、波塞冬和宙斯。因为预言说一个孩子会推翻他，克洛诺斯把每个孩子吞下；瑞亚用襁褓包一块石头骗他吞下，把宙斯藏在克里特。宙斯长大后，用祖母盖娅给的药让克洛诺斯吐出所有孩子，随后爆发持续十年的提坦之战（Titanomachy）。宙斯获胜后，把克洛诺斯和四个年长兄弟关进塔耳塔罗斯；许多年轻的提坦或保持中立的提坦女神保留了神职，有的还成为宙斯的配偶、登上奥林匹斯。Theoi 还补充，提坦是奥林匹斯之前统治宇宙的旧一代神，负责建立时间的最初秩序和固定的天体周期。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e二、八类神：希腊万神殿的结构\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003eTheoi 的《万神殿总览》把希腊神分成大约八类，便于看清不同层级：第一类是原初神（Protogenoi），是在创世时出现、构成宇宙本身的存在，如大地、海、天、夜、昼；第二类是抚育四大元素中生命的自然精灵（Daimones 与 Nymphai），如淡水宁芙那伊阿得斯、森林树宁芙德律阿得斯、爱兽的萨提尔、海中的特里同；第三类是影响身心的代蒙，如睡神许普诺斯、爱神厄洛斯、欢乐女神欧佛洛绪涅、不和女神厄里斯、恐惧神福波斯、死神塔纳托斯、老年神革拉斯；第四类是掌控自然力量并把文明技艺传给人类的神；第五类是十二奥林匹斯主神；第六类是星座的精灵（每个星座都有一位或几位精灵，如人马座是半人马喀戎，双子座是狄俄斯库里兄弟）；第七类是怪物、野兽和巨人（癸干忒斯巨人、龙、半人马、刻耳柏洛斯、斯芬克斯、塞壬等）；第八类是半神英雄（Heroi Hemitheoi），死后受崇拜，如阿喀琉斯、忒修斯、珀尔修斯，以及阿尔克墨涅、海伦等女英雄和城邦的建城国王。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eTheoi 的“十二奥林匹斯神”页面还说明了“其他奥林匹斯神”：很多较小的神是十二主神的属从或职能神，例如荷赖（时序女神）属于宙斯，缪斯九女神属于阿波罗，厄勒提亚和赫柏属于赫拉，厄洛特斯（小爱神）属于阿芙洛狄忒。页面还按职能给神分组：市场之神（Theoi Agoraioi）、宴会之神（Theoi Daitioi）、音乐之神（Theoi Mousikoi）、体育竞技之神（Theoi Gymnastikoi）、医药之神（Theoi Iatrikoi，以阿波罗之子阿斯克勒庇俄斯为首，还有健康女神许癸厄亚、治愈女神帕那刻亚等）、神谕与预言之神（Theoi Mantikoi，以阿波罗和宙斯为首）、神法与习俗之神（Theoi Thesmioi，以宙斯和德墨忒耳为首）。这些分组对写作很有用：想让角色对应某个领域，可以从这些职能神里找。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e三、十二奥林匹斯主神\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e十二位奥林匹斯主神是宙斯、赫拉、波塞冬、德墨忒耳、雅典娜、阿波罗、阿耳忒弥斯、阿瑞斯、阿芙洛狄忒、赫菲斯托斯、赫尔墨斯、狄俄尼索斯；有时把赫斯提亚也列入十二位，哈得斯因为住在地下而通常不算。Theoi 各神条目的要点如下：\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 宙斯（Zeus）：天空、雷霆、王权、誓约与待客之神，众神之王；圣物有雷霆、鹰、权杖。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 赫拉（Hera）：天后，婚姻与已婚女性的保护神，圣物有孔雀、石榴；与宙斯既是兄妹也是夫妻。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 波塞冬（Poseidon）：海洋、地震与马匹之神，宙斯的兄弟，手持三叉戟。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 德墨忒耳（Demeter）：农业、谷物与季节之神，宙斯的姐妹，女儿珀耳塞福涅被哈得斯带走后有了四季的故事。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 雅典娜（Athena）：战争技艺、英雄主义、智慧、谋略、陶艺、纺织与橄榄之神，从宙斯头颅中诞生，圣物有猫头鹰、橄榄树、埃癸斯盾。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 阿波罗（Apollo）：音乐、诗歌、预言、箭术、医药与光之神，德尔斐神谕之神。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 阿耳忒弥斯（Artemis）：狩猎、荒野、月亮与少女之神，阿波罗的双胞胎妹妹。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 阿瑞斯（Ares）：战神，常与雅典娜的“战争技艺”区分。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 阿芙洛狄忒（Aphrodite）：爱与美之神，从乌拉诺斯落入海中的生殖器中生出（赫西俄德版本），圣物有鸽子、玫瑰、贝壳。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 赫菲斯托斯（Hephaestus）：火、锻造与工匠之神，宙斯与赫拉之子（一说赫拉独自所生）。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 赫尔墨斯（Hermes）：众神的信使，商旅、道路、盗贼与引渡亡魂之神，穿飞翼鞋、持双蛇杖。\u003c/p\u003e\n\u003cp class=\"kb-p kb-li\"\u003e· 狄俄尼索斯（Dionysus）：酒、狂欢、戏剧与解放之神；有时赫斯提亚会占他的位置。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e四、宙斯专题：六则关键神话\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003ePrepScholar 的宙斯专题把宙斯定义为天空、雷霆、待客与誓约之神，并整理了六则最常被引用的神话：一是雅典娜的诞生，宙斯听说自己的孩子会推翻他，吞下了怀孕的智慧女神墨提斯，后来头痛欲裂，赫菲斯托斯劈开他的头，雅典娜全副武装地跳出；二是赫拉的反叛，宙斯因为赫拉设计欺骗他，把赫拉用金链吊在天上；三是普罗米修斯，他在墨科涅分配祭品时欺骗宙斯，后来盗火给人类，被宙斯绑在山崖上，老鹰每天啄食会再生的肝脏，最后被赫拉克勒斯解救；四是潘多拉，宙斯让赫菲斯托斯用泥土造出第一个女人，让她嫁给普罗米修斯的弟弟厄庇墨透斯，并送她一个装满灾祸的罐子；五是宙斯与凡人的许多情事和他对违约者的惩罚；六是奥林匹亚的宙斯神像，古代世界七大奇迹之一。这些故事对写“神王的权力与代价”“预言无法逃脱”一类情节很有参考价值。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e五、英雄与怪物\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003eTheoi 的“英雄、国王与反派”页面给出一份较长的名单，可作为原创角色取材：阿喀琉斯是特洛伊战争的英雄，珀琉斯与海中仙女忒提斯的儿子；忒修斯、珀尔修斯是著名英雄；海伦是引发战争的绝世美女；阿克泰翁因为看见阿耳忒弥斯沐浴被变成鹿、被自己的猎犬撕碎；阿多尼斯是阿芙洛狄忒所爱的美少年，打猎时被野猪杀死；安德洛墨达是被锁在海边岩石上献祭给海怪的公主，被珀尔修斯救出；欧罗巴被宙斯化成公牛驮到克里特；潘多拉是第一个女人。页面名单里还有柏勒洛丰（驯服飞马珀伽索斯、斩杀喀迈拉的英雄）、伽倪墨得斯（被宙斯带上奥林匹斯做斟酒侍童的特洛伊少年）、法厄同（驾太阳车失控被宙斯击落）、普绪喀（爱神厄洛斯的妻子，经历重重试炼）、特里普托勒摩斯（厄琉息斯秘仪中的农业英雄，由德墨忒耳传授耕种）等。怪物方面，Theoi 总览提到癸干忒斯巨人、龙、半人马、刻耳柏洛斯（三头犬）、斯芬克斯和塞壬等，它们半神半兽、与神有亲缘关系。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e六、命运、神谕与誓言：几条贯穿性的母题\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e翻看六个来源可以发现，希腊神话里反复出现三类推动情节的力量。其一是代际预言：乌拉诺斯害怕孩子推翻自己而囚禁百臂巨人，克洛诺斯吞下子女，宙斯又因预言吞下墨提斯，每一代都用暴力阻止下一代，最终仍然逃不掉更替，这个循环本身就是最古典的悲剧结构。其二是神谕与命运：德尔斐等地的神谕由阿波罗主管，但宙斯同时是命运之神，神谕常常用模糊的语言实现，俄狄浦斯式的“越逃避越应验”是常见写法；PrepScholar 的宙斯专题也强调，宙斯同时是誓约与待客之神，违背誓言、欺骗客人都会招来惩罚。其三是代价与僭越：普罗米修斯盗火给人类，换来永无止境的啄肝之刑；潘多拉打开罐子，灾祸飞向人间；阿克泰翁看见女神沐浴被变成鹿；法厄同驾太阳车失控。这些故事提供了一个稳定的写作公式：角色得到想要的东西，但必须付出与“越界”相称的代价，而代价通常落在最亲近的人身上。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e七、对 OC 项目的取材点\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e希腊神话材料提供了三方面可直接借鉴的内容。第一是代际冲突的结构：乌拉诺斯—克洛诺斯—宙斯三代神王的更替，每一代都通过背叛或吞噬来维持权力，这种“预言—恐惧—反抗”的循环可以用于桃姬九日与奈奈这类被判定为失败品、被夺走命运的角色。第二是神职与领域的分配：十二主神各有明确的领域、圣物和象征，做 OC 时可以给角色配一个“领域—圣物—弱点”的对应表。第三是元素与意象宝库：雷电、猫头鹰、橄榄枝、月桂、竖琴、三叉戟、金苹果、水仙、冥界河流等都是现成的视觉符号，可用于服装、配饰和界面纹饰。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e来源与网址\u003c/h2\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[1] 《PANTHEON of the GREEK GODS, Introduction &amp; Pictures》，Theoi Project，约 34659 字。https://www.theoi.com/Pantheon.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[2] 《Olympian Gods &amp; Goddesses》，Theoi Project，约 32206 字。https://www.theoi.com/greek-mythology/olympian-gods.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[3] 《Titans &amp; Titanesses》，Theoi Project，约 27350 字。https://www.theoi.com/greek-mythology/titans.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[4] 《Heroes, Kings &amp; Villians》，Theoi Project，约 25224 字。https://www.theoi.com/greek-mythology/heroes.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[5] 《HESIOD, THEOGONY（赫西俄德《神谱》，Evelyn-White 译）》，Theoi Classical Texts Library，约 66104 字。https://www.theoi.com/Text/HesiodTheogony.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[6] 《Who Is Zeus? 6 Key Myths About the King of the Greek Gods》，PrepScholar（作者：Ashley Robinson，2026-12-22 更新），约 28263 字。https://blog.prepscholar.com/zeus-greek-god\u003c/p\u003e",
+        "OC 素材：爬虫资料总结": "\u003cdiv class=\"kb-doc-title\"\u003eOC 素材：爬虫资料总结\u003c/div\u003e\n\u003cdiv class=\"kb-sub\"\u003e课程成果 03（CRAWL4AI）配套阅读材料 · 据 8 个公开网页整理\u003c/div\u003e\n\u003cp class=\"kb-p\"\u003e本文件是课程成果 03（CRAWL4AI）的配套阅读材料，素材来自 2026 年 12 月 30 日采集的 8 个 OC 创作来源，共约 25.35 万字。包括中文的设定全流程指南、新手教程、平台专栏，以及英文的角色设计指南和 Clip Studio 官方绘画教程。下面按“创作流程—设定内核—性格与故事—视觉设计—常见误区”的顺序整理，末尾附全部来源和网址。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e一、从零到一：两条可执行的流程\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e沫雨的小窝《OC 设定全流程指南》把 OC 设定拆成 16 步，并建议分三轮完成：第一轮每一项只写核心答案，第二轮扩充细节，第三轮用具体场景验证设定是否成立。16 步的顺序是：明确创作用途和题材（视觉展示型、剧情型、互动型，重点各不相同）；写一句话概念与核心卖点；确定角色在世界中的位置；建立基础身份档案；设计外貌、配色、服装和标志物；建立性格结构与行为逻辑；确定目标、需求、恐惧和内在矛盾；设计背景经历与关键事件；设定能力、弱点、资源和限制；建立关系网；补充日常习惯、偏好和小动作；规划角色弧光或长期变化；写台词样本；整理视觉参考或立绘需求；做一致性与场景测试；整理正式档案并保留版本记录。文章开头强调，OC 设定不只是“长什么样、喜欢什么、有什么能力”，更重要的是这个角色为什么这样想、这样做，以及在不同情境下会怎么选择。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eOC 资料局（ocfun.online）给新手的版本更轻：五步完成第一个 OC。第一步找“核心灵感”，锁定后就不要再堆更多想法；第二步设计外貌，明确说“别从细节开始”，要从整体层次往下走，标志性细节可以后想；第三步性格只写 3 个核心词，而且性格和背景故事必须互相印证；第四步写背景故事，越短越好，只需要回答三个问题——TA 来自哪里（普通家庭、贵族、战场、魔法学院）、经历过哪一件塑造性格的关键事件、现在在做什么；第五步把 OC 发出去，让别人的提问帮你把角色“养”出来。文章的核心认知是：OC 不是一次完成的，而是慢慢养出来的，完成比完美重要；新手最好先专注养好一个，同时养太多往往每个都只有外壳。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e二、设定内核：用途、概念与边界\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e沫雨的文章对不同用途的 OC 给出不同要求：视觉展示型需要明确的轮廓、配色和标志物；剧情型需要清楚的目标、冲突和选择逻辑；互动型要有稳定的表达习惯与关系边界。一句话概念有固定公式可套，核心卖点则要拆成 2 到 3 个关键词。世界观与角色位置这部分要回答角色生活在什么世界、世界里有哪些规则、角色在社会中的位置是什么；设定规则要能被验证，比如角色能用什么能力、代价是什么、在什么条件下失效。文章还建议档案里标注“确定度”，哪些已经定下、哪些还在考虑，避免把临时想法当定稿。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e三、性格与故事：让角色“活起来”\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e中文与英文材料在这一点上高度一致：个性是由选择和反应定义的，不是形容词。沫雨的指南把性格分成表层与内在，分别回答四个问题：初次见面别人会怎么评价 TA；熟悉之后别人会发现什么；TA 自己认为自己是什么样的人；TA 最不愿承认的性格缺点是什么。表层和内在不一定相反，例如一个人可以表里都温柔，但“表面礼貌”和“真正愿意承担责任”是两回事。文章还建议按维度勾选外向或内向、冲动或谨慎等，不必每项都写。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eNeolemon 的《How to Make an OC》把 OC 拆成两个系统：决策系统（角色想要什么、害怕什么、压力下如何反应、关系如何改变其行为）和视觉识别系统。它给出“角色圣经”（character bible）应包含的条目：一句话核心、外在欲望与内在需求、恐惧与错误信念、优势及其代价、缺点及其保护作用、价值观与边界、说话规则、重要关系、世界与文化背景、技能与限制、固定的视觉特征与可变特征、变更记录。Neolemon 还列出“固定身份 DNA—允许变化—常见漂移”的对照表，比如脸型、发色、肤色的固定与“光线导致变暗”的允许变化，以及“瞳孔颜色变掉”“发缝换边”“中途变高变老”等常见错误。OC 资料局建议背景故事只写一件核心事件加当前目标；GameTurn 建议给 OC 写一个“故事钩子”和迷你角色简报，它决定姿势、服装、表情和配色；用不同场景（自信、害羞、动作、日常）测试，如果角色只在打雷拿剑时好看，就说明核心设计还不够强。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003eNeolemon 还讨论了原创性与“玛丽苏”问题：是否原创不取决于设定有多罕见，而取决于是否做了属于自己的选择；自设角色并不是问题，关键是有明确的欲望、限制和代价。它建议用场景或角色扮演测试角色，并建立一致性工作流：固定角色简报、在每次作画前核对、记录变更日志。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e四、视觉设计：锚点、剪影、配色与服装\u003c/h2\u003e\n\u003ch3 class=\"kb-h3\"\u003e1. 三个识别锚点与剪影测试\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003eMkAnime 的动漫角色设计指南提出“三个识别锚点”：大锚点是头发或头部轮廓，中锚点是服装形状或主要色块，小锚点是配饰、印记或标志性物件。它建议先把角色填成纯黑、缩小查看，如果发型、肩部、外套下摆和随身物还能形成清晰外形，角色在动作镜头里也容易辨认；如果轮廓只是普通人形，先调整一个大形状，暂时不要加装饰。形状语言上，圆形显得亲和，方形更稳重，尖角更紧张或敏捷，集中在一两个区域使用即可。GameTurn 也有一模一样的剪影测试，并建议先画几个小缩略图，再选姿势；姿势要能表达性格。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e2. 配色与表情\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003eMkAnime 要求限制并排序配色，常见问题是颜色过多、配件平均分布、每个部位都在抢注意力；简化时先保留故事作用与三个识别特征，再删重复的小装饰、合并相近颜色。GameTurn 建议把配色分成主色、辅助色和强调色三种，并把画面转成灰度测试，检查明暗层级是否仍然成立。表情方面，GameTurn 认为中性脸只适合参考表，正式插画要写具体情绪：不是“开心”，而是“骄傲、松了口气、恶作剧得逞、紧张、故作不在乎”。Clip Studio 的服装教程则从绘制顺序讲配色：先用灰色底铺整个人物，再分部位上底色（皮肤、头发、衣服的红色部分、道具、配饰分别分层），把线稿层剪贴到底色上给线稿染色，再叠材质和纹理（粉笔、喷枪、颗粒），毛皮用正片叠底加阴影再用橡皮擦出形状。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e3. 服装与道具：让每一件都有用途\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003eClip Studio 教程《3 Prompts, 3 Designs》把同一角色放进马戏团演员、机械师、乐队成员三种身份重新设计服装，总结出几条原则：先看剪影；围绕角色的职业和工作环境设计（是否需要方便活动、是否需要防护、要带什么工具）；配饰要有目的而不是因为好看，例如给火舞演员一根两端可点燃的长杖，给修飞船的机械师一个带磁铁和工具的机械背包；选一个部位做夸张；不对称和混搭可以带出性格。GameTurn 说衣服要“付自己的房租”，每一件都要服务于角色身份、生活方式和世界设定；可以用一个贯穿的视觉母题（如蝴蝶、星月、蕾丝）把角色记住。\u003c/p\u003e\n\u003cp class=\"kb-p\"\u003e沫雨的指南也给出配色、服装与装备、标志物与象征元素的写法：从整体轮廓开始，再细化面部与身体特征；服装和装备要服务于角色用途和世界规则；标志物要能和角色的经历或主题对应。B 站 KK 魔法学院的 OC 教程强调两个入手点：世界观和角色个人信息；世界观下可以有多个角色和 CP；画服装时可以多层叠加 3 到 4 层不同款式，把罩裙正面剪开、把直线剪口改成曲线、把裙摆改成多层褶边，再在合适位置加草莓、花朵、蝴蝶结等元素；头部造型可按“发型—特有元素—饰品”分别设计，同一种发型细节不同也会影响性格。\u003c/p\u003e\n\u003ch3 class=\"kb-h3\"\u003e4. 参考表与一致性\u003c/h3\u003e\n\u003cp class=\"kb-p\"\u003eNeolemon 建议制作 model sheet（正面、四分之三侧、侧面、背面、头部特写、五到八种表情、手鞋发饰等细节、身高比例、色卡、比例测量和“不要改”的示例）和 character bible，并列出不能变的“身份 DNA”。GameTurn 的参考表清单包括正视图、背视图、侧视图、色卡、表情、重要道具和简短备注；它同时提醒收集参考时不要照抄，发到网上要注明出处、取得授权。MkAnime 建议从多个角度检查设计，连续制作时使用跨镜头一致性指南处理发型、服装、脸部和比例漂移。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e五、常见误区与检查清单\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e综合几个来源，OC 设计最常见的翻车点是：只写“温柔、冷静、爱吃甜”这类形容词而没有行为例子；设定和背景互相打架；能力没有限制和代价；过度装饰、颜色太多、每个部位都在抢注意力；配饰平均分布；服装不符合职业和环境；脸和发型在每一张图里漂移。对应的检查动作有：剪影测试（涂黑缩小）、灰度测试、给每件衣服问三个问题（谁穿、去哪、怎么动）、用具体场景测试角色反应、让不懂设定的人看对话能否认出角色、列一份“不可变特征”清单。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e六、对 OC 项目的直接用法\u003c/h2\u003e\n\u003cp class=\"kb-p\"\u003e可以把沫雨的 16 步当作桃姬九日与奈奈的档案模板：先填一句话概念、世界观位置、两人各自的目标与恐惧，再补外貌、配色、标志物、关系网和弧光。视觉上，用 MkAnime 的三个锚点固定每个角色的识别特征（如发型轮廓、主色块、一个标志配饰），用剪影和灰度测试检查；用 Clip Studio 的服装思路给两人各做 2 到 3 套场景服装；用 Neolemon 的“固定—可变—禁止漂移”表保持后续插画一致。\u003c/p\u003e\n\u003ch2 class=\"kb-h2\"\u003e来源与网址\u003c/h2\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[1] 《OC 设定全流程指南》，沫雨的小窝（moyuspace.icu），约 82947 字。https://moyuspace.icu/posts/oc-design-guide/\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[2] 《OC 创建之旅~来创造属于你的个人角色吧！》，哔哩哔哩专栏（KK 魔法学院），约 906 字。https://www.bilibili.com/opus/1053031642072875008\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[3] 《How to Make an OC: Create Your Own Original Character (2026)》，Neolemon，约 79377 字。https://www.neolemon.com/blog/how-to-make-an-oc/\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[4] 《OC 怎么创建？新手 OC 创作入门完整流程》，OC 资料局档案馆，约 14329 字。https://ocfun.online/wiki/newbie/oc-starter-guide.html\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[5] 《DRESS UP! Let's Draw Original Characters in Costumes》，Clip Studio TIPS（作者：uchimaw），约 16241 字。https://tips.clip-studio.com/en-us/articles/17348\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[6] 《3 Prompts, 3 Designs》，Clip Studio TIPS（作者：overoffyonder），约 28756 字。https://tips.clip-studio.com/en-us/articles/17284\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[7] 《动漫角色设计技巧与原创角色清单》，MkAnime（作者：Sonya），约 6638 字。https://mkanime.ai/guides/anime-character-design-tips\u003c/p\u003e\n\u003cp class=\"kb-p kb-ref\"\u003e[8] 《Draw Your Favorite OC: Character Art Guide》，GameTurn，约 24303 字。https://gameturn.net/draw-your-favorite-oc/\u003c/p\u003e",
+        "爬虫程序代码：crawl4ai_oc_sources.py": "\u003cdiv class=\"kb-doc-title\"\u003e爬虫程序代码：crawl4ai_oc_sources.py\u003c/div\u003e\n\u003cdiv class=\"kb-sub\"\u003e课程成果 03（CRAWL4AI）配套材料 · 完整源码\u003c/div\u003e\n\u003cp class=\"kb-p\"\u003e下面是本次取材使用的完整 Python 程序。运行环境为 Windows、Python 3.13 与 crawl4ai 0.9.6；运行前先安装依赖（pip install crawl4ai），把脚本保存为 crawl4ai_oc_sources.py 后，在命令行执行 python crawl4ai_oc_sources.py。程序会依次打开脚本清单里的 22 个公开网页，把正文清洗后写入 oc_creative_sources.json，并生成便于阅读的总览 oc_creative_sources_digest.md。网络偶发失败时，可再次运行脚本重试；两次运行结果中失败的条目可用 retry_failed.py 补抓合并。\u003c/p\u003e\n\u003ch2 class=\"kb-h2 kb-code-hd\"\u003e完整源码\u003c/h2\u003e\n\u003cpre class=\"kb-code\"\u003e# -*- coding: utf-8 -*-\n# crawl4ai 多平台取材脚本：同人写作 / 北欧神话 / 希腊神话 / OC 素材\n# 只抓公开、免登录页面，每抓一个停 1.5 秒，结果仅用于课堂作业展示。\n \nimport asyncio\nimport json\nimport os\nimport re\nfrom datetime import datetime\n \nfrom crawl4ai import AsyncWebCrawler, CrawlerRunConfig, CacheMode\n \nOUT_DIR = os.path.dirname(os.path.abspath(__file__))\n \nSOURCES = [\n    # ---------- 1. 同人文写作技巧 ----------\n    (\"fanfic\", \"同人文写作技巧\", \"https://maliangwriter.com/guides/fanfiction-writing-guide/\"),\n    (\"fanfic\", \"同人文写作技巧\", \"https://www.bilibili.com/opus/1123394884370169865\"),\n    (\"fanfic\", \"同人文写作技巧\", \"https://www.ihuaben.com/book/14376701/86010940.html\"),\n    (\"fanfic\", \"同人文写作技巧\", \"https://storygenerator.io/guide/fanfiction-writing-guide/\"),\n    # ---------- 2. 北欧神话元素 ----------\n    (\"norse\", \"北欧神话元素\", \"https://www.peopleapp.com/rmharticle/30022496128\"),\n    (\"norse\", \"北欧神话元素\", \"https://www.legendslibrary.xyz/norse-legends/\"),\n    (\"norse\", \"北欧神话元素\", \"https://koristory.com/norse-mythology-explained-en/\"),\n    (\"norse\", \"北欧神话元素\", \"https://vectree.io/c/norse-mythology\"),\n    # ---------- 3. 希腊神话元素 ----------\n    (\"greek\", \"希腊神话元素\", \"https://www.theoi.com/Pantheon.html\"),\n    (\"greek\", \"希腊神话元素\", \"https://www.theoi.com/greek-mythology/olympian-gods.html\"),\n    (\"greek\", \"希腊神话元素\", \"https://www.theoi.com/greek-mythology/titans.html\"),\n    (\"greek\", \"希腊神话元素\", \"https://www.theoi.com/greek-mythology/heroes.html\"),\n    (\"greek\", \"希腊神话元素\", \"https://www.theoi.com/Text/HesiodTheogony.html\"),\n    (\"greek\", \"希腊神话元素\", \"https://blog.prepscholar.com/zeus-greek-god\"),\n    # ---------- 4. OC 素材 ----------\n    (\"oc\", \"OC 素材\", \"https://moyuspace.icu/posts/oc-design-guide/\"),\n    (\"oc\", \"OC 素材\", \"https://www.bilibili.com/opus/1053031642072875008\"),\n    (\"oc\", \"OC 素材\", \"https://www.neolemon.com/blog/how-to-make-an-oc/\"),\n    (\"oc\", \"OC 素材\", \"https://ocfun.online/wiki/newbie/oc-starter-guide.html\"),\n    (\"oc\", \"OC 素材\", \"https://tips.clip-studio.com/en-us/articles/17348\"),\n    (\"oc\", \"OC 素材\", \"https://tips.clip-studio.com/en-us/articles/17284\"),\n    (\"oc\", \"OC 素材\", \"https://mkanime.ai/guides/anime-character-design-tips\"),\n    (\"oc\", \"OC 素材\", \"https://gameturn.net/draw-your-favorite-oc/\"),\n]\n \nNOISE = re.compile(\n    r\"(copyright|all rights reserved|advert|subscribe|sign in|log in|login|\"\n    r\"下载APP|下载客户端|扫码|关注我们|点击关注|免责声明|版权所有|备案号|\"\n    r\"cookie|privacy policy|terms of use|share this|分享到|上一篇|下一篇)\",\n    re.I,\n)\nMD_IMG = re.compile(r\"!\\[[^\\]]*\\]\\([^)]*\\)\")\nMD_LINK_ONLY = re.compile(r\"^\\[[^\\]]*\\]\\([^)]*\\)$\")\n \n \ndef clean_markdown(raw: str) -&gt; str:\n    raw = MD_IMG.sub(\"\", raw or \"\")\n    out = []\n    for ln in raw.splitlines():\n        s = ln.strip()\n        if not s:\n            continue\n        if NOISE.search(s):\n            continue\n        if MD_LINK_ONLY.match(s):\n            continue\n        if len(s) &lt;= 2 and not s.startswith(\"#\"):\n            continue\n        out.append(s)\n    # 去掉连续重复行\n    dedup = []\n    for s in out:\n        if not dedup or dedup[-1] != s:\n            dedup.append(s)\n    return \"\\n\".join(dedup)\n \n \ndef pick_headings(text: str, limit: int = 12):\n    hs = [ln.lstrip(\"#\").strip() for ln in text.splitlines() if ln.startswith(\"#\")]\n    hs = [h for h in hs if 2 &lt;= len(h) &lt;= 40]\n    return hs[:limit]\n \n \nasync def crawl_one(crawler, cat, label, url):\n    config = CrawlerRunConfig(\n        cache_mode=CacheMode.BYPASS,\n        word_count_threshold=10,\n        page_timeout=30000,\n        excluded_tags=[\"script\", \"style\", \"noscript\"],\n    )\n    try:\n        r = await crawler.arun(url=url, config=config)\n        if not r.success:\n            return {\"category\": cat, \"category_label\": label, \"url\": url, \"ok\": False,\n                    \"error\": str(r.error_message)[:200]}\n        title = (r.metadata or {}).get(\"title\", \"\") or \"\"\n        text = clean_markdown(r.markdown or \"\")\n        return {\n            \"category\": cat,\n            \"category_label\": label,\n            \"url\": url,\n            \"domain\": url.split(\"/\")[2],\n            \"ok\": True,\n            \"title\": title.strip()[:120],\n            \"char_count\": len(text),\n            \"headings\": pick_headings(text),\n            \"excerpt\": text[:400].replace(\"\\n\", \" \"),\n            \"text\": text[:15000],\n            \"captured_at\": datetime.now().isoformat(timespec=\"seconds\"),\n        }\n    except Exception as e:\n        return {\"category\": cat, \"category_label\": label, \"url\": url, \"ok\": False,\n                \"error\": f\"{type(e).__name__}: {str(e)[:150]}\"}\n \n \nasync def main():\n    records = []\n    async with AsyncWebCrawler() as crawler:\n        for i, (cat, label, url) in enumerate(SOURCES, 1):\n            print(f\"[{i}/{len(SOURCES)}] {cat} &lt;- {url}\", flush=True)\n            rec = await crawl_one(crawler, cat, label, url)\n            if rec.get(\"ok\"):\n                print(f\"    OK chars={rec['char_count']} title={rec['title']}\", flush=True)\n            else:\n                print(f\"    FAIL {rec.get('error')}\", flush=True)\n            records.append(rec)\n            await asyncio.sleep(1.5)\n \n    out_json = os.path.join(OUT_DIR, \"oc_creative_sources.json\")\n    with open(out_json, \"w\", encoding=\"utf-8\") as f:\n        json.dump(records, f, ensure_ascii=False, indent=2)\n \n    # 生成一个文本摘要（给课堂展示/核对用）\n    lines = [\"# 爬虫取材结果总览\", f\"抓取时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}\", \"\"]\n    cats = [(\"fanfic\", \"一、同人文写作技巧\"), (\"norse\", \"二、北欧神话元素\"),\n            (\"greek\", \"三、希腊神话元素\"), (\"oc\", \"四、OC 素材\")]\n    for c, name in cats:\n        rs = [x for x in records if x[\"category\"] == c and x.get(\"ok\")]\n        lines.append(f\"## {name}（成功 {len(rs)} 个来源）\")\n        for x in rs:\n            lines.append(f\"- {x['title'] or '(无标题)'} | {x['domain']} | {x['char_count']} 字\")\n            lines.append(f\"  链接：{x['url']}\")\n            if x.get(\"headings\"):\n                lines.append(\"  小标题：\" + \" / \".join(x[\"headings\"][:8]))\n            lines.append(f\"  开头摘录：{x['excerpt'][:180]}\")\n        lines.append(\"\")\n    out_md = os.path.join(OUT_DIR, \"oc_creative_sources_digest.md\")\n    with open(out_md, \"w\", encoding=\"utf-8\") as f:\n        f.write(\"\\n\".join(lines))\n \n    ok = sum(1 for r in records if r.get(\"ok\"))\n    print(f\"DONE ok={ok}/{len(records)} -&gt; {out_json}\", flush=True)\n \n \nif __name__ == \"__main__\":\n    asyncio.run(main())\u003c/pre\u003e",
+        "三部爱情经典中的爱情观与人物命运综述": "\u003cdiv class=\"kb-eyebrow\">L I T E R A T U R E   R E V I E W\u003c/div>\n\u003cp class=\"kb-p\">三部爱情经典中的爱情观与人物命运综述\u003c/p>\n\u003cdiv class=\"kb-sub\">——《傲慢与偏见》《呼啸山庄》《罗密欧与朱丽叶》\u003c/div>\n\u003cdiv class=\"kb-gap\">\u003c/div>\n\u003cp class=\"kb-p\">\u003cb>材料说明\u003c/b>　本文仅依据上传的三份英文文本写成：pride_prejudice.txt（《傲慢与偏见》）、wuthering_heights.txt（《呼啸山庄》）、romeo_juliet.txt（《罗密欧与朱丽叶》）。\u003c/p>\n\u003ch2 class=\"kb-h2\">一　故事梗概与核心冲突\u003c/h2>\n\u003cp class=\"kb-p\">《傲慢与偏见》　以贝内特家女儿的婚事为线索。伊丽莎白因达西在舞会上的傲慢、韦翰的诉说，以及误以为达西拆散简与宾利，对他抱有成见；她拒绝柯林斯的求婚，夏洛特则接受了它；达西求婚被拒后写信澄清，又在莉迪亚与韦翰私奔时出面补救，误会渐消，两对有情人终成眷属。\u003c/p>\n\u003cp class=\"kb-p\">《呼啸山庄》　孤儿希克厉被老恩肖从利物浦带回，与凯瑟琳一同长大，却遭少爷欣德利虐待。凯瑟琳认为嫁希克厉会降格自己，还说若二人成婚便要沦为乞丐、嫁给埃德加·林敦反能助希克厉，希克厉听见前句便出走；他后来归来，娶林敦之妹伊莎贝拉，又筹划让小林敦与小凯瑟琳成婚，以婚姻与财产向两边家庭报复，爱与恨牵连两代人，终以凯瑟琳早逝、希克厉离世收场。\u003c/p>\n\u003cp class=\"kb-p\">《罗密欧与朱丽叶》　蒙太古与凯普莱特两家世仇未解，罗密欧与朱丽叶在舞会相爱并秘密成婚。提伯尔特刺死茂丘西奥，罗密欧杀提伯尔特而被放逐；凯普莱特又逼女儿嫁帕里斯，劳伦斯神父的假死计因信未送达而失败，二人双双殉情，两家由此和解。\u003c/p>\n\u003ch2 class=\"kb-h2\">二　男女主人公形象\u003c/h2>\n\u003cp class=\"kb-p\">《傲慢与偏见》　伊丽莎白聪慧、有主见，能承认自己的“虚荣”与偏私，读信后自省“直到此刻，我才算认识自己”；达西起初矜持傲慢、看重门第，却勇于承担，承认是伊丽莎白使他学会了谦卑。\u003c/p>\n\u003cp class=\"kb-p\">《呼啸山庄》　凯瑟琳热烈任性，既说嫁希克厉会降格自己，又承认“他比我自己更像我”“我就是希克厉”；希克厉沉默刚硬、报复心重，对凯瑟琳的爱近乎偏执，在她死后仍祈求亡灵常伴，称“不能没有我的生命、我的灵魂”。\u003c/p>\n\u003cp class=\"kb-p\">《罗密欧与朱丽叶》　罗密欧热情冲动，得知朱丽叶死讯便购毒赶回墓穴；朱丽叶未满十四岁，曾提醒婚约“太仓促、太欠思量”，却敢于秘密成婚、服下假死药，最后以匕首自尽。\u003c/p>\n\u003ch2 class=\"kb-h2\">三　爱情观与结局\u003c/h2>\n\u003cp class=\"kb-p\">《傲慢与偏见》　爱情须经相互了解、改正傲慢与偏见，也离不开理智与责任；结局是伊丽莎白与达西成婚，简与宾利亦成家；莉迪亚与韦翰仓促成婚后生活仍不安稳，与前者形成对照。\u003c/p>\n\u003cp class=\"kb-p\">《呼啸山庄》　爱情被写成与自我认同、门第和生死纠缠的激情，所爱非所嫁，爱不得便转为复仇；凯瑟琳病逝，希克厉晚年失去报复兴致、不进饮食而终，乡间还流传希克厉与一女子在荒原游荡的说法，下一代小凯瑟琳与哈里顿则约定成婚。\u003c/p>\n\u003cp class=\"kb-p\">《罗密欧与朱丽叶》　爱情真诚热烈，试图以秘密婚姻越过家族仇恨，却因世仇与传信失误双双赴死；他们的死换来两家和解与亲王所说的“阴郁的和平”。\u003c/p>\n\u003ch2 class=\"kb-h2\">四　三部作品的异同对比\u003c/h2>\n\u003cdiv class=\"kb-tblcap\">表 1　三部作品的冲突来源与结局面貌\u003c/div>\n\u003ctable class=\"kb-tbl\">\n\u003ctr>\n\u003cth>比较维度\u003c/th>\n\u003cth>《傲慢与偏见》\u003c/th>\n\u003cth>《呼啸山庄》\u003c/th>\n\u003cth>《罗密欧与朱丽叶》\u003c/th>\n\u003c/tr>\n\u003ctr>\n\u003ctd>冲突来源\u003c/td>\n\u003ctd>性格成见与门第顾虑\u003c/td>\n\u003ctd>身份落差与婚姻错位\u003c/td>\n\u003ctd>家族世仇与偶然差错\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>结局\u003c/td>\n\u003ctd>两对有情人终成眷属，结局圆满\u003c/td>\n\u003ctd>凯瑟琳早逝、希克厉随之离世，结局苍凉\u003c/td>\n\u003ctd>二人以死相殉，反以死亡终结世仇\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>人物命运走向\u003c/td>\n\u003ctd>人物有时间反思、改过\u003c/td>\n\u003ctd>爱恨跨越生死并延及下一代\u003c/td>\n\u003ctd>来不及化解便以死相殉\u003c/td>\n\u003c/tr>\n\u003c/table>\n\u003cdiv class=\"kb-gap\">\u003c/div>\n\u003cp class=\"kb-p\">\u003cb>共同点\u003c/b>　三部都以爱情推动人物命运，都设置了来自家庭、门第或世仇的外部阻碍，婚姻也都不只是私情，还牵涉财产与家族关系；不同在于第一部写误解的消除，后两部写阻碍酿成的死别。\u003c/p>\n\u003ch2 class=\"kb-h2\">五　材料检验问答\u003c/h2>\n\u003cp class=\"kb-q\">\u003cb>①　《傲慢与偏见》中伊丽莎白与达西的误解是如何化解的？\u003c/b>\u003c/p>\n\u003cp class=\"kb-p\">误解起于达西在舞会上的傲慢、韦翰的诽谤，以及伊丽莎白误信达西拆散了简与宾利。达西在亨斯福德求婚遭拒后写信说明：韦翰曾放弃圣职换取三千镑、挥霍成性，还企图诱拐达西年仅十五岁的妹妹；至于宾利，是达西认为简对他并无深意、且其家人举止失当才劝其离开。伊丽莎白反复读信后自省自己“盲目、偏私、有偏见、荒唐”。此后两人在德比郡彭伯利庄园重逢，她见达西待人得体；莉迪亚与韦翰私奔后，达西又暗中寻获二人、出面促成婚事，伊丽莎白从加德纳太太的信和莉迪亚的口中得知真相，成见彻底消除，最终接受了达西的第二次求婚。（出自 pride_prejudice.txt《傲慢与偏见》）\u003c/p>\n\u003cp class=\"kb-q\">\u003cb>②　《呼啸山庄》中希克厉与凯瑟琳的感情有什么特点？\u003c/b>\u003c/p>\n\u003cp class=\"kb-p\">两人自幼相伴，感情强烈而带有自我认同。凯瑟琳坦言“嫁给希克厉会降格我”，却对耐莉说“他比我自己更像我”“我就是希克厉”；她把对林敦的爱比作会随四季变化的树叶，把对希克厉的爱比作“底下永恒的磐石”，虽少有可见的欢愉却不可或缺。门第与自尊使二人分离，凯瑟琳嫁给林敦，希克厉出走；凯瑟琳死后，希克厉日夜祈求她的亡灵回来，喊出“永远和我在一起”“我不能没有我的生命，我不能没有我的灵魂”，爱遂与痛苦、复仇和生死纠缠，并以乡间关于希克厉与一女子在荒原游荡的传闻收尾。（出自 wuthering_heights.txt《呼啸山庄》）\u003c/p>\n\u003cp class=\"kb-q\">\u003cb>③　《罗密欧与朱丽叶》两家世仇对结局造成了什么影响？\u003c/b>\u003c/p>\n\u003cp class=\"kb-p\">世仇使两人只能秘密成婚，并引发一连串致命后果：提伯尔特刺死茂丘西奥后，罗密欧怒杀提伯尔特，被维罗纳亲王放逐；凯普莱特不知女儿已婚，逼她嫁给帕里斯，才迫使劳伦斯神父设计假死药；约翰神父因怀疑疫病被封门隔离，未能把说明真相的信送到曼托瓦，罗密欧误以为朱丽叶真死，回墓穴杀死帕里斯后饮毒自尽，朱丽叶醒来又以匕首自刺。两个年轻人的死最终使蒙太古与凯普莱特握手言和，亲王称这是“从未有过的最悲惨的故事”，并带来“阴郁的和平”。（出自 romeo_juliet.txt《罗密欧与朱丽叶》）\u003c/p>",
+        "北欧与希腊神话体系对比综述": "\u003cdiv class=\"kb-eyebrow\">M Y T H O L O G Y   C O M P A R I S O N\u003c/div>\n\u003cp class=\"kb-p\">北欧与希腊神话体系对比综述\u003c/p>\n\u003cdiv class=\"kb-sub\">——Guerber《Myths of the Norsemen》与 Bulfinch《The Age of Fable》两系对照\u003c/div>\n\u003cdiv class=\"kb-gap\">\u003c/div>\n\u003cp class=\"kb-p\">\u003cb>材料说明\u003c/b>　本文仅依据上传的两份材料写成：norse_myth.txt（H. A. Guerber《Myths of the Norsemen》）与 greek_myth.txt（Thomas Bulfinch《Bulfinch’s Mythology: The Age of Fable》）。\u003c/p>\n\u003ch2 class=\"kb-h2\">一　创世与起源\u003c/h2>\n\u003cp class=\"kb-p\">北欧　起初无天地海气，唯有不可见的“万物之父”与深渊金伦加鸿沟，北为雾暗之国，南为火国。冰火相遇生出冰巨人伊米尔与母牛奥德姆拉，母牛舔冰舔出神布里；其孙奥丁、维利、维杀伊米尔，以血成洪水，用其肉、血、骨、发、颅造地、海、山、树、天，取火星造日月，并以木块造阿斯克与恩布拉，赋以灵魂与感官。\u003c/p>\n\u003cp class=\"kb-p\">希腊　材料引奥维德：最初唯有混沌，火升为天、气居中、土沉、水居下，神划分山海平原，照神形造出仰观星空的人。提坦普罗米修斯与厄庇墨透斯受托赋本能，前者借密涅瓦之助自太阳车取火赠人，使人得以制器、耕作、取暖。\u003c/p>\n\u003cp class=\"kb-p\">\u003cb>对照\u003c/b>　两者都由混沌起、经神胜原初巨人后造人；北欧以冰火对立、巨人尸体化生万物为特色，希腊以天地分离、赐火成人为特色。\u003c/p>\n\u003ch2 class=\"kb-h2\">二　主神谱系\u003c/h2>\n\u003cp class=\"kb-p\">北欧　埃西尔与瓦纳两族并立。阿斯加德有十二位埃西尔男神、二十四位女神，奥丁为众神之父，下有弗丽嘉、托尔、提尔、巴德尔、洛基等；瓦纳族居瓦纳海姆，尼奥尔德与弗雷、弗蕾亚掌海与丰饶。两族曾交战，后和解互换人质、共享权力；另有巨人、侏儒、精灵、诺伦与女武神。\u003c/p>\n\u003cp class=\"kb-p\">希腊　神谱经乌拉诺斯—克洛诺斯（提坦）—宙斯三代更替。宙斯胜后与尼普顿、普鲁托分掌天、海、冥界；奥林匹斯十二主神含朱诺、伏尔甘、玛尔斯、阿波罗、密涅瓦、墨丘利等，另有缪斯、命运与复仇女神。\u003c/p>\n\u003cp class=\"kb-p\">\u003cb>对照\u003c/b>　两者皆由新神战胜旧一代巨人、居神城并设十二主神议事；北欧重在两族战而后和，希腊重在父子夺权与三兄弟分域。\u003c/p>\n\u003ch2 class=\"kb-h2\">三　神祇与英雄形象\u003c/h2>\n\u003cp class=\"kb-p\">北欧　奥丁独眼（以眼换密米尔之泉的智慧），持长矛、肩立二渡鸦，兼掌智慧、诗歌与胜利；托尔持神锤力抗巨人，提尔以手伸入狼口为质而失右手，巴德尔光明温善，洛基机巧善变而终成祸首。英雄以西格德屠龙夺宝、女武神引勇士入英灵殿为代表。\u003c/p>\n\u003cp class=\"kb-p\">希腊　宙斯执雷霆与神盾，密涅瓦主智慧，阿波罗掌弓箭、预言与音乐，墨丘利机敏善盗，伏尔甘精于锻造。英雄如赫拉克勒斯（屡斩怪兽，死后升入群星并娶赫柏）、珀耳修斯（斩美杜莎）、忒修斯、伊阿宋等，多凭神助建功。\u003c/p>\n\u003cp class=\"kb-p\">\u003cb>对照\u003c/b>　两系神祇各有专司与标志物，英雄多受神助、屠怪夺宝；北欧偏刚健悲壮与抗自然，希腊偏技艺机巧与身后荣光。\u003c/p>\n\u003ch2 class=\"kb-h2\">四　命运观与终局\u003c/h2>\n\u003cp class=\"kb-p\">北欧　诺伦三姐妹代表过去、现在、未来，织命运之网，执行高于诸神的法则奥尔洛格，奥丁亦不能改。诸神明知预言仍走向“诸神的黄昏”：长冬降临，日月被狼吞，洛基与芬里斯等挣脱锁链；维格里德大战中奥丁被芬里斯吞食，托尔杀蛇后死于毒液，苏尔特尔纵火焚世，大地沉海；后有利夫与利夫特拉西尔繁衍人类，瓦利、维达尔等回归，新天地重生。\u003c/p>\n\u003cp class=\"kb-p\">希腊　命运三女神纺剪人命之线，神谕亦不可违（宙斯因预言放弃娶忒提斯）。终局不是诸神之死，而是人间由黄金、白银、青铜退至黑铁，罪恶泛滥、诸神离地，宙斯以洪水灭世，仅丢卡利翁与皮拉抛石再造人类，奥林匹斯神系延续。\u003c/p>\n\u003cp class=\"kb-p\">\u003cb>对照\u003c/b>　两者都认命运高于神意，并以大毁灭后幸存者重造人类收束；差异在于北欧把诸神也纳入必死，终局是神界毁灭再生，希腊只是人类世代重置。\u003c/p>\n\u003ch2 class=\"kb-h2\">五　共同母题\u003c/h2>\n\u003cdiv class=\"kb-tblcap\">表 1　两系材料中的共同母题\u003c/div>\n\u003ctable class=\"kb-tbl\">\n\u003ctr>\n\u003cth>norse_myth.txt　北欧\u003c/th>\n\u003cth>greek_myth.txt　希腊\u003c/th>\n\u003c/tr>\n\u003ctr>\n\u003ctd>· 混沌创世\u003cbr>· 神与巨人争斗\u003cbr>· 巨人尸体化生世界\u003cbr>· 木造人类\u003cbr>· 黄金时代\u003cbr>· 洪水\u003cbr>· 以眼换智慧\u003cbr>· 金苹果被劫\u003cbr>· 赫尔莫德赴冥界\u003cbr>· 西格德屠龙夺宝\u003cbr>· 神明变形\u003c/td>\n\u003ctd>· 混沌与天地分离\u003cbr>· 神胜提坦\u003cbr>· 造人与盗火\u003cbr>· 黄金时代\u003cbr>· 丢卡利翁洪水\u003cbr>· 普罗米修斯盗火受罚（与洛基受毒液之罚相类）\u003cbr>· 冥界与摆渡\u003cbr>· 珀耳修斯与赫拉克勒斯屠怪\u003cbr>· 神明变形\u003c/td>\n\u003c/tr>\n\u003c/table>\n\u003cdiv class=\"kb-gap\">\u003c/div>\n\u003cp class=\"kb-p\">\u003cb>对照\u003c/b>　北欧材料专章指出，两系在世界起于混沌、伊米尔对应提坦、奥丁三兄弟对应宙斯三兄弟、诺伦对应命运女神、阿斯加德对应奥林匹斯等处高度相合，差异主要来自气候与地域色彩。\u003c/p>\n\u003ch2 class=\"kb-h2\">六　材料检验问答\u003c/h2>\n\u003cp class=\"kb-q\">\u003cb>①　北欧神话中奥丁的结局是什么？\u003c/b>\u003c/p>\n\u003cp class=\"kb-p\">在维格里德平原的“诸神的黄昏”大战中，奥丁与芬里斯狼交锋，狼张开巨口吞没天地之间，将奥丁整个吞入腹中，奥丁因此战死；随后其子维达尔赶到，用预留的巨鞋踩住狼的下颌、双手撕开上颌，将芬里斯撕成两半，为父复仇。此后苏尔特尔放火焚尽诸神宫殿与整个世界，大地沉入海中，随后才有新天地与幸存者。（出自 norse_myth.txt，第 XXVIII 章《The Twilight of the Gods》）\u003c/p>\n\u003cp class=\"kb-q\">\u003cb>②　希腊神话中普罗米修斯因何受罚、结局如何？\u003c/b>\u003c/p>\n\u003cp class=\"kb-p\">因怜悯人类：他受托造人并赋本能，却借密涅瓦之助从太阳车盗取天火赠人，又教人类观星、数字、文字、耕畜、航海等技艺，且是诸神会议中唯一偏袒人类者，因而触怒朱庇特（宙斯）；朱庇特另造潘多拉以惩罚人类与盗火者。受罚为被判永久囚禁，缚于高加索山岩石上，由秃鹫不断啄食其肝脏。结局是：材料写明他只要屈服并泄露朱庇特注定败亡的那桩婚姻秘密，便可立刻获宠获释，但他不屑为之，始终承受此罚，因而成为坚忍忍受不公、抗拒压迫的象征；材料未写其最终获释。（出自 greek_myth.txt，第 II 章《Prometheus and Pandora》）\u003c/p>"
+      };
+      var names = ["三部爱情经典中的爱情观与人物命运综述", "北欧与希腊神话体系对比综述"];
+      var names03 = ["同人文写作技巧：爬虫资料总结", "北欧神话元素：爬虫资料总结", "希腊神话元素：爬虫资料总结", "OC 素材：爬虫资料总结", "爬虫程序代码：crawl4ai_oc_sources.py"];
+      var reader = null, rHead = null, rTitle = null, rBody = null, rClose = null, built = false;
+      function build(){
+        if(built) return; built = true;
+        reader = document.createElement('div');
+        reader.id = 'kbReader';
+        reader.className = 'kb-reader';
+        reader.innerHTML =
+          '<div class="kb-reader-box">' +
+            '<div class="kb-reader-head">' +
+              '<span class="kb-reader-title" id="kbReaderTitle"></span>' +
+              '<button class="kb-reader-close" id="kbReaderClose" type="button" aria-label="Close">✕</button>' +
+            '</div>' +
+            '<div class="kb-reader-body" id="kbReaderBody"></div>' +
+          '</div>';
+        var st = document.createElement('style');
+        st.textContent =
+          '.kb-reader{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:24px;' +
+            'background:rgba(40,16,26,.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}' +
+          '.kb-reader.open{display:flex}' +
+          '.kb-reader-box{width:min(1020px,95vw);height:92vh;display:flex;flex-direction:column;' +
+            'background:#FFF7FB;border:2px solid #C59A54;box-shadow:0 18px 60px rgba(20,4,10,.5);overflow:hidden}' +
+          '.kb-reader-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;' +
+            'padding:14px 26px;border-bottom:1px solid rgba(197,154,84,.55);background:#FBE9F0}' +
+          '.kb-reader-title{font-family:"Noto Serif SC","Source Han Serif SC",serif;font-size:1.18rem;font-weight:700;' +
+            'color:#8E2E40;letter-spacing:.04em;line-height:1.4}' +
+          '.kb-reader-close{flex:none;width:40px;height:40px;border-radius:50%;cursor:pointer;background:#8E2E40;' +
+            'border:2px solid #C59A54;color:#F6DFB4;font-size:18px;line-height:1}' +
+          '.kb-reader-close:hover{background:#6E1F30}' +
+          '.kb-reader-body{flex:1;min-height:0;overflow-y:auto;padding:26px 40px 60px;' +
+            'font-family:"Noto Serif SC","Source Han Serif SC",serif;color:#3A1E28;' +
+            'scrollbar-width:thin;scrollbar-color:#C59A54 transparent}' +
+          '.kb-reader-body::-webkit-scrollbar{width:8px}' +
+          '.kb-reader-body::-webkit-scrollbar-thumb{background:#C59A54;border-radius:4px}' +
+          '.kb-eyebrow{font-family:Georgia,serif;font-size:.82rem;letter-spacing:.4em;color:#B8863E;text-align:center;margin-bottom:6px}' +
+          '.kb-h2{font-size:1.24rem;font-weight:700;color:#8E2E40;letter-spacing:.06em;margin:26px 0 10px;' +
+            'border-bottom:1px solid rgba(197,154,84,.45);padding-bottom:6px}' +
+          '.kb-sub{font-size:.96rem;color:#7A4E52;text-align:center;margin:0 0 16px}' +
+          '.kb-tblcap{font-size:.92rem;color:#7A4E52;margin:16px 0 6px;font-weight:600}' +
+          '.kb-p{font-size:1.04rem;line-height:2.05;text-indent:2em;margin:10px 0;letter-spacing:.01em}' +
+          '.kb-q{font-size:1.04rem;line-height:2.05;margin:16px 0 6px;color:#8E2E40}' +
+          '.kb-gap{height:6px}' +
+          '.kb-doc-title{font-size:1.55rem;font-weight:700;color:#8E2E40;text-align:center;letter-spacing:.05em;line-height:1.5;margin:2px 0 8px}' +
+          '.kb-h3{font-size:1.08rem;font-weight:700;color:#7A2436;letter-spacing:.04em;margin:20px 0 6px}' +
+          '.kb-p.kb-li{text-indent:-1.5em;padding-left:1.5em;margin:6px 0}' +
+          '.kb-p.kb-ref{text-indent:0;font-size:.86rem;line-height:1.75;color:#5E3A44;margin:3px 0;word-break:break-all}' +
+          '.kb-code-hd{margin-bottom:10px}' +
+          '.kb-code{font-family:Consolas,"Courier New",Menlo,monospace;font-size:.86rem;line-height:1.62;color:#2E1A22;background:#FBEEF3;border:1px solid rgba(197,154,84,.45);border-left:3px solid #C59A54;padding:14px 18px;margin:6px 0 18px;overflow-x:auto;white-space:pre;letter-spacing:0;tab-size:4}' +
+          '.kb-tbl{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.96rem;line-height:1.7}' +
+          '.kb-tbl th,.kb-tbl td{border:1px solid #C59A54;padding:8px 12px;vertical-align:top;text-align:left}' +
+          '.kb-tbl th{background:#FBE9F0;color:#8E2E40;font-weight:700}' +
+          '.kb-doc-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:10px 18px;margin:8px 8px 2px 0;' +
+            'font-family:"Noto Serif SC","Source Han Serif SC",serif;font-size:.98rem;letter-spacing:.03em;' +
+            'color:#8E2E40;background:#FFF7FB;border:1.5px solid #C59A54;box-shadow:0 4px 12px rgba(90,45,60,.12);' +
+            'transition:background .22s,color .22s,transform .2s}' +
+          '.kb-doc-btn:hover{background:#8E2E40;color:#F6DFB4;transform:translateY(-2px)}' +
+          '.kb-doc-btn b{font-family:Georgia,serif;font-size:.78rem;color:#B8863E;letter-spacing:.1em}' +
+          '.kb-doc-btn:hover b{color:#F6DFB4}' +
+          '.kb-doc-list{margin:16px 0 4px;padding-top:12px;border-top:1px solid rgba(197,154,84,.4)}' +
+          '.kb-doc-hint{font-size:.84rem;color:#7A4E52;letter-spacing:.05em;margin:0 0 4px}';
+        document.head.appendChild(st);
+        document.documentElement.appendChild(reader);
+        rHead = reader.querySelector('.kb-reader-head');
+        rTitle = document.getElementById('kbReaderTitle');
+        rBody = document.getElementById('kbReaderBody');
+        rClose = document.getElementById('kbReaderClose');
+        rClose.addEventListener('click', close);
+        reader.addEventListener('click', function(e){ if(e.target === reader) close(); });
+        document.addEventListener('keydown', function(e){
+          if(e.key === 'Escape' && reader.classList.contains('open')){ e.stopPropagation(); close(); }
+        }, true);
+      }
+      function open(name){
+        if(!(name in docs)) return;
+        build();
+        rTitle.textContent = name;
+        rBody.innerHTML = docs[name];
+        rBody.scrollTop = 0;
+        reader.classList.add('open');
+        document.documentElement.style.overflow = 'hidden';
+      }
+      function close(){
+        if(!reader) return;
+        reader.classList.remove('open');
+        /* 若底層 04 彈窗仍開著，保持其鎖捲；否則還原 */
+        var sm = document.getElementById('sm'), cm = document.getElementById('courseModal');
+        var still = (sm && sm.classList.contains('open')) || (cm && cm.classList.contains('open'));
+        if(!still) document.documentElement.style.overflow = '';
+      }
+      function buttonsHtml(c){
+        if(!c) return '';
+        var list = null, hint = '';
+        if(c.no === '03'){ list = names03; hint = '點擊下方文件名稱，閱讀完整資料（全文一字不減、可上下滾動）：'; }
+        else if(c.no === '04'){ list = names; hint = '點擊下方文件名稱，閱讀完整文獻綜述（全文一字不減、可上下滾動）：'; }
+        else if(c.no === '05'){ return (window.VID ? window.VID.buttonsHtml(c) : ''); }
+        else return '';
+        var h = '<div class="kb-doc-list"><div class="kb-doc-hint">' + hint + '</div>';
+        list.forEach(function(n){
+          h += '<button class="kb-doc-btn" type="button" data-kb="' + n + '"><b>▸</b>' + n + '</button>';
+        });
+        h += '</div>';
+        return h;
+      }
+      document.addEventListener('click', function(e){
+        var b = e.target.closest('[data-kb]');
+        if(b){ open(b.getAttribute('data-kb')); }
+      });
+      build(); /* 頁面載入即注入樣式與閱讀器 DOM，確保 04 彈窗內兩按鈕一開始就有樣式 */
+      return { open: open, close: close, buttonsHtml: buttonsHtml, names: names };
+    })();
+
   })();
 
     </script>
@@ -1701,7 +1925,7 @@
           });
         }
 
-        /* ========== 2. 彈窗：整張卡可點，PREV / NEXT 翻六項，Esc / 點背景關閉 ========== */
+        /* ========== 2. 彈窗：整張卡可點，PREV / NEXT 翻五項，Esc / 點背景關閉 ========== */
         var sm = document.getElementById('sm'), smBody = document.getElementById('smBody'), smInd = document.getElementById('smInd');
         var smPrev = document.getElementById('smPrev'), smNext = document.getElementById('smNext'), smClose = document.getElementById('smClose');
         var ci = 0, opened = false;
@@ -1712,10 +1936,11 @@
           if (c.wip) h += '<div class="sm-ph">本項進行中 · 完成後回填成品</div>';
           if (c.thumbs) {
             h += '<div class="sm-thumbs">';
-            c.thumbs.forEach(function (t) { h += '<img src="' + t + '" alt="' + c.name + ' 對照圖">'; });
+            c.thumbs.forEach(function (t, k) { h += '<img src="' + t + '" alt="' + c.name + ' 對照圖 ' + (k+1) + '" data-lb="' + c.no + ' ' + c.name + ' · 對照圖 ' + (k+1) + '" data-lb-group="course-' + c.no + '">'; });
             h += '</div>';
           }
           c.body.forEach(function (p) { h += '<p>' + p + '</p>'; });
+          if (window.KB) h += window.KB.buttonsHtml(c);
           smBody.innerHTML = h;
           smBody.scrollTop = 0;
           smInd.textContent = ('0' + (ci + 1)).slice(-2) + ' / ' + ('0' + COURSE.length).slice(-2);
@@ -1767,6 +1992,8 @@
           /* 用 capture 先攔下，避免左右鍵同時被舞台拿去切屏 */
           document.addEventListener('keydown', function (e) {
             if (!opened) return;
+            var lbEl = document.getElementById('imgLightbox');
+            if (lbEl && lbEl.classList.contains('open')) return;  /* 燈箱開著時交給燈箱自己處理 */
             if (e.key === 'Escape') { e.preventDefault(); closeCourse(); }
             else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); stepCourse(1); sfxSafe('page'); }
             else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); stepCourse(-1); sfxSafe('page'); }
@@ -1842,6 +2069,159 @@
           }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
           rvs.forEach(function (el) { io.observe(el); });
         }
+
+        /* ========== 7. 獨立個人檔案區：5 頁切換，點圖走全域燈箱 ========== */
+        (function(){
+          var tabs = Array.prototype.slice.call(document.querySelectorAll('#pfTabs .pf-tab'));
+          var panels = Array.prototype.slice.call(document.querySelectorAll('#pfTabs ~ .pf-stage .pf-panel'));
+          var pfInd = document.getElementById('pfInd'), pfPrev = document.getElementById('pfPrev'), pfNext = document.getElementById('pfNext');
+          if(!tabs.length || !panels.length) return;
+          var pcur = 0;
+          function pshow(i){
+            i = (i + panels.length) % panels.length;
+            if(i === pcur && panels[pcur].classList.contains('active')) return;
+            panels[pcur].classList.remove('active');
+            tabs[pcur].classList.remove('active');
+            pcur = i;
+            panels[pcur].classList.add('active');
+            tabs[pcur].classList.add('active');
+            if(pfInd) pfInd.textContent = ('0'+(pcur+1)).slice(-2)+' / '+('0'+panels.length).slice(-2);
+          }
+          tabs.forEach(function(t,i){ t.addEventListener('click',function(){ pshow(i); }); });
+          if(pfPrev) pfPrev.addEventListener('click',function(){ pshow(pcur-1); });
+          if(pfNext) pfNext.addEventListener('click',function(){ pshow(pcur+1); });
+        })();
+      })();
+    </script>
+
+    <!--v29：頂欄索引點開時讓目標區塊正好落在螢幕中間（避免被 fixed 頂欄遮住或顯示不完整）-->
+    <script>
+      (function () {
+        function centerTo(target) {
+          var hdr = document.getElementById('header');
+          var navH = hdr ? hdr.offsetHeight : 64;
+          var avail = window.innerHeight - navH;
+          var rect = target.getBoundingClientRect();
+          var h = rect.height;
+          var absTop = rect.top + window.pageYOffset;
+          var y;
+          if (h <= avail - 24) {
+            y = absTop - navH - (avail - h) / 2;   // 放得下：垂直置中於可用區
+          } else {
+            y = absTop - navH - 18;                // 比螢幕高：標題對齊頂欄下方，完整從頭看
+          }
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+          if (!a) return;
+          var href = a.getAttribute('href');
+          if (!href || href === '#') return;
+          var id = href.slice(1);
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          centerTo(target);
+          if (history.replaceState) history.replaceState(null, '', '#' + id);
+        });
+      })();
+    </script>
+
+    <!--v30：視口所在大區塊偵測 + 自我介紹／成果展示分區音樂（互斥、循環、離開自動暫停）-->
+    <script>
+      (function () {
+        var ZONE_IDS = ['hero', 'profile', 'station', 'outcomes', 'license'];
+        var zone = 'hero';
+        function detectZone() {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var mid = vh * 0.5, found = 'hero';
+          for (var i = 0; i < ZONE_IDS.length; i++) {
+            var el = document.getElementById(ZONE_IDS[i]);
+            if (!el) continue;
+            var r = el.getBoundingClientRect();
+            if (r.top <= mid && r.bottom >= mid) { found = ZONE_IDS[i]; break; }
+            if (r.top <= mid) found = ZONE_IDS[i];
+          }
+          if (found !== zone) {
+            zone = found;
+            try { document.dispatchEvent(new CustomEvent('zonechange', { detail: zone })); } catch (e) {}
+          }
+        }
+        window.addEventListener('scroll', detectZone, { passive: true });
+        window.addEventListener('resize', detectZone);
+        detectZone();
+
+        function urlOf(id) {
+          var el = document.getElementById(id);
+          return el ? (el.src || el.getAttribute('src') || '') : '';
+        }
+        var ZV = 0.55, pfWanted = false, ocWanted = false, pfVol = 0, ocVol = 0;
+        var pfAudio = null, ocAudio = null;
+        function ensure(which) {
+          if (which === 'pf') {
+            if (!pfAudio) { var u = urlOf('bgmIntro'); if (!u) return null; pfAudio = new Audio(u); pfAudio.loop = true; pfAudio.preload = 'auto'; pfAudio.volume = 0; }
+            return pfAudio;
+          }
+          if (!ocAudio) { var u2 = urlOf('bgmGhost'); if (!u2) return null; ocAudio = new Audio(u2); ocAudio.loop = true; ocAudio.preload = 'auto'; ocAudio.volume = 0; }
+          return ocAudio;
+        }
+        var pfBtn = document.getElementById('pfMusic'), ocBtn = document.getElementById('ocMusic');
+        var navBtn = document.getElementById('navMusic');
+        function paint() {
+          var pfOn = pfWanted && zone === 'profile';
+          var ocOn = ocWanted && zone === 'outcomes';
+          if (pfBtn) { pfBtn.classList.toggle('on', pfOn); pfBtn.setAttribute('aria-pressed', pfOn ? 'true' : 'false');
+            var l = pfBtn.querySelector('.nm-label'); if (l) l.textContent = '介紹音樂'; }
+          if (ocBtn) { ocBtn.classList.toggle('on', ocOn); ocBtn.setAttribute('aria-pressed', ocOn ? 'true' : 'false');
+            var l2 = ocBtn.querySelector('.nm-label'); if (l2) l2.textContent = '成果音樂'; }
+        }
+        function stopTopAndStage() {
+          if (navBtn && navBtn.classList.contains('on')) navBtn.click();
+          if (window.__TJ && window.__TJ.stopStageBgm) { try { window.__TJ.stopStageBgm(); } catch (e) {} }
+        }
+        function tick() {
+          var pfT = (pfWanted && zone === 'profile') ? ZV : 0;
+          var ocT = (ocWanted && zone === 'outcomes') ? ZV : 0;
+          if (pfAudio) {
+            pfVol += (pfT - pfVol) * 0.14; if (Math.abs(pfT - pfVol) < 0.004) pfVol = pfT;
+            try { pfAudio.volume = Math.max(0, Math.min(1, pfVol)); } catch (e) {}
+            if (pfT === 0 && pfVol <= 0.004 && !pfAudio.paused) { try { pfAudio.pause(); } catch (e) {} }
+            if (pfT > 0 && pfAudio.paused && pfVol > 0.01) { try { var pr = pfAudio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+          }
+          if (ocAudio) {
+            ocVol += (ocT - ocVol) * 0.14; if (Math.abs(ocT - ocVol) < 0.004) ocVol = ocT;
+            try { ocAudio.volume = Math.max(0, Math.min(1, ocVol)); } catch (e) {}
+            if (ocT === 0 && ocVol <= 0.004 && !ocAudio.paused) { try { ocAudio.pause(); } catch (e) {} }
+            if (ocT > 0 && ocAudio.paused && ocVol > 0.01) { try { var pr2 = ocAudio.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); } catch (e) {} }
+          }
+        }
+        setInterval(tick, 50);
+        if (pfBtn) pfBtn.addEventListener('click', function () {
+          pfWanted = !pfWanted;
+          if (pfWanted) { ocWanted = false; stopTopAndStage(); if (!ensure('pf')) { pfWanted = false; paint(); return; }
+            try { var pr = pfAudio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+          paint();
+        });
+        if (ocBtn) ocBtn.addEventListener('click', function () {
+          ocWanted = !ocWanted;
+          if (ocWanted) { pfWanted = false; stopTopAndStage(); if (!ensure('oc')) { ocWanted = false; paint(); return; }
+            try { var pr = ocAudio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+          paint();
+        });
+        // 頂栏音樂鍵開時，讓兩個分區音樂讓位
+        if (navBtn) navBtn.addEventListener('click', function () {
+          setTimeout(function () {
+            if (navBtn.getAttribute('aria-pressed') === 'true') { pfWanted = false; ocWanted = false; paint(); }
+          }, 0);
+        });
+        document.addEventListener('zonechange', paint);
+        window.__ZONE_MUSIC = {
+          getZone: function () { return zone; },
+          state: function () { return { zone: zone, pf: pfWanted && zone === 'profile', oc: ocWanted && zone === 'outcomes',
+            pfPaused: pfAudio ? pfAudio.paused : null, ocPaused: ocAudio ? ocAudio.paused : null }; },
+          stopAll: function () { pfWanted = false; ocWanted = false; paint(); }
+        };
+        paint();
       })();
     </script>
   </body>
